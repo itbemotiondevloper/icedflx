@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ICEDFLX — About the Jaipur Atelier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+      /* About Hero (100vh) */
+      #about-hero {
+        height: 100vh;
+        height: 100svh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        padding: calc(74px + 4vh) 5vw 7vh;
+      }
+
+      #about-hero .bg-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+
+      #about-hero .bg-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .52;
+        transform: scale(1.04);
+        animation: slowZoom 18s ease-in-out infinite alternate;
+      }
+
+      @keyframes slowZoom {
+        to { transform: scale(1.12); }
+      }
+
+      #about-hero:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: radial-gradient(circle at 70% 30%, rgba(7, 7, 10, .25), var(--ink) 88%),
+                    linear-gradient(180deg, rgba(7, 7, 10, .7) 0%, transparent 30%, var(--ink) 98%);
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 920px;
+      }
+
+      .eyebrow {
+        font: 600 12px var(--m);
+        letter-spacing: .22em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 14px;
+      }
+
+      .hero-inner h1 {
+        font: 400 clamp(40px, 6.2vw, 92px) / .92 var(--d);
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #fff 15%, #9fb4c6 55%, #eef5fb 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 20px;
+      }
+
+      .hero-inner p {
+        color: var(--smoke);
+        max-width: 560px;
+        font-size: clamp(14px, 1.15vw, 17px);
+        margin-bottom: 28px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      /* Story & Stats (100vh) */
+      #story {
+        border-top: 1px solid var(--line);
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 4vw;
+        flex: 1;
+        min-height: 0;
+        align-items: stretch;
+      }
+
+      .story-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 2vh;
+        min-height: 0;
+      }
+
+      .story-copy p {
+        color: var(--smoke);
+        max-width: 540px;
+        font-size: clamp(14px, 1.1vw, 16px);
+        line-height: 1.65;
+      }
+
+      .story-media {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        min-height: 0;
+        height: 100%;
+      }
+
+      .story-frame {
+        position: relative;
+        overflow: hidden;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        clip-path: inset(10% 6%);
+        transition: clip-path 1.2s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      .story-frame.on {
+        clip-path: inset(0);
+      }
+
+      .story-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      .story-frame:hover img {
+        transform: scale(1.07);
+      }
+
+      /* Atelier Pillars (100vh) */
+      #pillars {
+        border-top: 1px solid var(--line);
+      }
+
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        flex: 1;
+        min-height: 0;
+        margin-top: 2.5vh;
+      }
+
+      .pillar {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(18px, 2.4vh, 28px) clamp(16px, 1.6vw, 24px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: radial-gradient(ellipse at 50% 10%, var(--glow), #0a0b10 75%);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        transition: transform .5s cubic-bezier(.2, .8, .2, 1), border-color .5s, box-shadow .5s;
+      }
+
+      .pillar:hover {
+        transform: translateY(-6px);
+        border-color: var(--accent);
+        box-shadow: 0 18px 45px -8px var(--shadow);
+      }
+
+      .p-ice {
+        --glow: rgba(159, 216, 255, 0.14);
+        --border: rgba(169, 216, 255, 0.22);
+        --accent: #9fd8ff;
+        --shadow: rgba(140, 205, 255, 0.24);
+      }
+
+      .p-rose {
+        --glow: rgba(232, 178, 150, 0.16);
+        --border: rgba(232, 178, 150, 0.26);
+        --accent: #e8b296;
+        --shadow: rgba(232, 166, 135, 0.26);
+      }
+
+      .p-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font: 500 11px var(--m);
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      .p-head span:first-child {
+        color: var(--smoke);
+      }
+
+      .p-tag {
+        color: var(--accent);
+        border: 1px solid var(--border);
+        padding: 3px 8px;
+        border-radius: 3px;
+        font-size: 10px;
+      }
+
+      .p-num {
+        font: 400 clamp(44px, 5vw, 76px) / 1 var(--d);
+        color: transparent;
+        -webkit-text-stroke: 1px var(--border);
+        transition: -webkit-text-stroke-color .4s;
+      }
+
+      .pillar:hover .p-num {
+        -webkit-text-stroke-color: var(--accent);
+      }
+
+      .p-body h3 {
+        font: 400 clamp(22px, 2.2vw, 34px) / 1.05 var(--d);
+        text-transform: uppercase;
+        color: var(--ice);
+        margin-bottom: 10px;
+      }
+
+      .p-body p {
+        color: var(--smoke);
+        font: 400 clamp(12px, .95vw, 14px) / 1.55 var(--m);
+      }
+
+      /* About Marquee & Timeline (100vh) */
+      #about-man {
+        border-top: 1px solid var(--line);
+        padding: calc(74px + 2vh) 0 4vh;
+      }
+
+      .mq-wrap {
+        overflow: hidden;
+        padding: 1vh 0;
+      }
+
+      .mq {
+        display: flex;
+        width: max-content;
+        white-space: nowrap;
+        animation: mq 32s linear infinite;
+        font: 400 clamp(44px, 7.2vw, 112px) / 1.02 var(--d);
+      }
+
+      .mq.rev {
+        animation-direction: reverse;
+        animation-duration: 38s;
+      }
+
+      .mq span {
+        padding-right: .45em;
+      }
+
+      @keyframes mq {
+        to { transform: translateX(-50%); }
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding: 0 5vw;
+      }
+
+      .tl-item {
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        transition: border-color .4s;
+      }
+
+      .tl-item:hover {
+        border-color: var(--rose);
+      }
+
+      .tl-yr {
+        font: 400 clamp(26px, 2.8vw, 44px) / 1 var(--d);
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(214, 235, 255, .5);
+        margin-bottom: 8px;
+        transition: -webkit-text-stroke-color .4s;
+      }
+
+      .tl-item:hover .tl-yr {
+        -webkit-text-stroke-color: var(--rose);
+      }
+
+      .tl-item h4 {
+        font: 500 15px var(--m);
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        color: var(--ice);
+        margin-bottom: 6px;
+      }
+
+      .tl-item p {
+        color: var(--smoke);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      /* About Interactive Craft Stage (100vh) */
+      #about-craft {
+        border-top: 1px solid var(--line);
+      }
+
+      .craft-accordion {
+        display: flex;
+        gap: 12px;
+        flex: 1;
+        min-height: 0;
+        margin-top: 2vh;
+      }
+
+      .craft-panel {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #0a0b10;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: flex .8s cubic-bezier(.2, .8, .2, 1), border-color .4s;
+        cursor: pointer;
+      }
+
+      .craft-panel:hover {
+        flex: 2.3;
+        border-color: var(--rose);
+      }
+
+      .craft-panel img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .26;
+        transition: opacity .6s, transform 1s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      .craft-panel:hover img {
+        opacity: .62;
+        transform: scale(1.06);
+      }
+
+      .craft-panel:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(7, 7, 10, .45) 0%, rgba(7, 7, 10, .92) 85%);
+        z-index: 1;
+      }
+
+      .craft-panel > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      .craft-panel .cp-num {
+        font: 400 clamp(32px, 3.6vw, 56px) / 1 var(--d);
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(214, 235, 255, .55);
+      }
+
+      .craft-panel:hover .cp-num {
+        -webkit-text-stroke-color: var(--rose);
+      }
+
+      .craft-panel h3 {
+        font: 400 clamp(20px, 2vw, 30px) / 1.05 var(--d);
+        text-transform: uppercase;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+
+      .craft-panel p {
+        color: var(--smoke);
+        font-size: 13px;
+        line-height: 1.5;
+        max-width: 320px;
+      }
+
+      /* Global Footprint (100vh) */
+      #about-global {
+        border-top: 1px solid var(--line);
+      }
+
+      .global-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 4vw;
+        flex: 1;
+        min-height: 0;
+        align-items: center;
+      }
+
+      .city-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 2.5vh;
+      }
+
+      .city-pill {
+        border: 1px solid var(--line);
+        padding: 14px 18px;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, .02);
+        transition: border-color .35s, transform .35s;
+      }
+
+      .city-pill:hover {
+        border-color: var(--ice);
+        transform: translateX(4px);
+      }
+
+      .city-pill b {
+        font: 400 18px var(--d);
+        letter-spacing: .04em;
+        color: var(--ice);
+      }
+
+      .city-pill span {
+        font: 500 11px var(--m);
+        color: var(--rose);
+        letter-spacing: .14em;
+      }
+
+      .global-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        height: 100%;
+        max-height: 70vh;
+      }
+
+      .global-cards .card {
+        height: 100%;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+
+      @media (max-width: 820px) {
+        .story-grid,
+        .pillars-grid,
+        .timeline,
+        .global-grid {
+          grid-template-columns: 1fr;
+        }
+        .craft-accordion {
+          flex-direction: column;
+          height: 85vh;
+        }
+        .global-cards {
+          max-height: none;
+        }
+        .global-cards .card {
+          height: 36vh;
+        }
+        .story-media {
+          height: 44vh;
+        }
+        .pillar {
+          min-height: 240px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute;">
+      <defs>
+        <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" />
+          <stop offset=".5" stop-color="#9fd8ff" />
+          <stop offset="1" stop-color="#e8f6ff" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="cur" id="cur"></div>
+
+    <!-- Navigation Header -->
+    <nav>
+      <a href="index.html">
+        <img data-i="logo" alt="ICEDFLX">
+      </a>
+      <ul>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="index.html#k">Craft</a></li>
+        <li><a href="index.html#lb">Lookbook</a></li>
+      </ul>
+      <button type="button" class="btn open-modal-btn">Enquire</button>
+    </nav>
+
+    <!-- Section 1: Atelier Hero (100vh) -->
+    <header id="about-hero">
+      <div class="bg-wrap">
+        <img data-i="h4" alt="ICEDFLX Jaipur Atelier luxury jewellery">
+      </div>
+      <div class="hero-inner rv">
+        <div class="eyebrow">// JAIPUR GEM CITY · FACTORY DIRECT ATELIER</div>
+        <h1>Born in Jaipur.<br>Worn on <span class="o">the street.</span></h1>
+        <p>We bridge centuries-old Rajasthani stone-setting mastery with modern 3D CAD engineering—building heavy, diamond-dense hip-hop jewellery for artists, labels, and collectors worldwide.</p>
+        <div class="hero-actions">
+          <a class="btn" href="products.html">Explore the Vault</a>
+          <button type="button" class="btn btn-ghost open-modal-btn">Start a Piece</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 2: Heritage & Craft Numbers (100vh) -->
+    <section class="screen-sec" id="story">
+      <div class="story-grid">
+        <div class="story-copy">
+          <div>
+            <div class="eyebrow rv">// THE HERITAGE</div>
+            <h2 class="rv">Heavy metal.<br>Zero <span class="o">compromise.</span></h2>
+            <p class="rv" style="margin-top: 2vh;">Every ICEDFLX piece begins as a millimeter-accurate 3D CAD blueprint before a single gram of gold or silver is cast. Our master setters in Jaipur lock each baguette, emerald-cut, and round stone by hand under microscope—delivering factory-direct weight without retail markups.</p>
+          </div>
+
+          <div class="stats rv">
+            <div>
+              <b data-n="12">0</b>
+              <span>Years of CAD craft</span>
+            </div>
+            <div>
+              <b data-n="24" data-s="h">0</b>
+              <span>Render turnaround</span>
+            </div>
+            <div>
+              <b data-n="100" data-s="%">0</b>
+              <span>Hand-set stones</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-media">
+          <div class="story-frame ph">
+            <img data-i="h2" alt="Baguette-set watch, chains and rings">
+          </div>
+          <div class="story-frame ph">
+            <img data-i="h3" alt="Iced Cuban and emerald-cut rings">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Atelier Code (100vh) -->
+    <section class="screen-sec" id="pillars">
+      <div>
+        <div class="eyebrow rv">// HOW WE BUILD</div>
+        <h2 class="rv">The atelier <span class="o">code.</span></h2>
+      </div>
+      <div class="pillars-grid rv">
+        <div class="pillar p-ice">
+          <div class="p-head">
+            <span>01 // BLUEPRINT</span>
+            <span class="p-tag">3D CAD</span>
+          </div>
+          <div class="p-num">01</div>
+          <div class="p-body">
+            <h3>Precision CAD</h3>
+            <p>Sketches, logos, and references are sculpted into photoreal 3D renders with exact stone counts before casting.</p>
+          </div>
+        </div>
+
+        <div class="pillar p-rose">
+          <div class="p-head">
+            <span>02 // BENCHWORK</span>
+            <span class="p-tag">MICRO-PAVÉ</span>
+          </div>
+          <div class="p-num">02</div>
+          <div class="p-body">
+            <h3>Hand-Locked Ice</h3>
+            <p>Zero glue, zero shortcuts. Master setters in Jaipur seat every VVS moissanite and lab diamond under magnification.</p>
+          </div>
+        </div>
+
+        <div class="pillar p-ice">
+          <div class="p-head">
+            <span>03 // BULLION</span>
+            <span class="p-tag">SOLID CAST</span>
+          </div>
+          <div class="p-num">03</div>
+          <div class="p-body">
+            <h3>Heavyweight Metal</h3>
+            <p>Cast solid in 925 sterling silver, 10K, or 14K gold with triple-layer mirror rhodium finishing built for daily flex.</p>
+          </div>
+        </div>
+
+        <div class="pillar p-rose">
+          <div class="p-head">
+            <span>04 // DISPATCH</span>
+            <span class="p-tag">NDA READY</span>
+          </div>
+          <div class="p-num">04</div>
+          <div class="p-body">
+            <h3>Private &amp; Global</h3>
+            <p>Unreleased drops and artist commissions stay locked under bilateral NDA and ship worldwide via insured air courier.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3b: Animated Marquee & Heritage Timeline (100vh) -->
+    <section class="screen-sec" id="about-man">
+      <div style="padding: 0 5vw;">
+        <div class="eyebrow rv">// EVOLUTION</div>
+      </div>
+      <div class="mq-wrap">
+        <div class="mq">
+          <span>Jaipur Born</span><span class="o">Street Certified</span>
+          <span>Jaipur Born</span><span class="o">Street Certified</span>
+        </div>
+        <div class="mq rev">
+          <span class="o">3D CAD Precision</span><span>Hand Locked Ice</span>
+          <span class="o">3D CAD Precision</span><span>Hand Locked Ice</span>
+        </div>
+      </div>
+      <div class="timeline rv">
+        <div class="tl-item">
+          <div class="tl-yr">2014</div>
+          <h4>Bench Origins</h4>
+          <p>Started as a family-run stone-setting bench in Johari Bazaar, Jaipur, mastering micro-pavé and baguette calibration.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-yr">2019</div>
+          <h4>3D CAD Studio</h4>
+          <p>Integrated architectural 3D CAD modeling and 24-hour photoreal rendering for custom hip-hop pendants and grillz.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-yr">2026</div>
+          <h4>Global Street Drops</h4>
+          <p>Supplying touring artists, record labels, and private collectors across NYC, LA, London, and Dubai factory-direct.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3c: Interactive Craft Stage (100vh) -->
+    <section class="screen-sec" id="about-craft">
+      <div>
+        <div class="eyebrow rv">// BENCH TO STREET</div>
+        <h2 class="rv">Inside the <span class="o">workshop.</span></h2>
+      </div>
+      <div class="craft-accordion rv">
+        <div class="craft-panel">
+          <img data-i="mat_gld" alt="Wax & Casting">
+          <div class="cp-num">01</div>
+          <div>
+            <h3>Wax &amp; Solid Cast</h3>
+            <p>High-resolution resin prints cast in heavy 10K, 14K gold or 925 sterling silver with zero hollow shortcuts.</p>
+          </div>
+        </div>
+        <div class="craft-panel">
+          <img data-i="mat_dia" alt="Diamond Sorting">
+          <div class="cp-num">02</div>
+          <div>
+            <h3>Stone Calibration</h3>
+            <p>Every lab diamond and VVS moissanite is parcel-matched for D–F color and razor-sharp light return.</p>
+          </div>
+        </div>
+        <div class="craft-panel">
+          <img data-i="mat_moi" alt="Microscope Setting">
+          <div class="cp-num">03</div>
+          <div>
+            <h3>Microscope Setting</h3>
+            <p>Master setters cut individual seats and lock every prong by hand under 40x stereo magnification.</p>
+          </div>
+        </div>
+        <div class="craft-panel">
+          <img data-i="mat_sil" alt="Mirror Rhodium">
+          <div class="cp-num">04</div>
+          <div>
+            <h3>Mirror Finish</h3>
+            <p>Multi-stage tumble, hand buffing, and triple rhodium plating for an ice-cold mirror luster.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3d: Global Dispatch (100vh) -->
+    <section class="screen-sec" id="about-global">
+      <div class="global-grid">
+        <div>
+          <div class="eyebrow rv">// WORLDWIDE DISPATCH</div>
+          <h2 class="rv">Jaipur to <span class="o">every skyline.</span></h2>
+          <p class="rv" style="color: var(--smoke); max-width: 460px; margin-top: 1.5vh;">Insured priority air courier straight from our Jaipur bench to studios, stages, and flagship drops worldwide.</p>
+          <div class="city-list rv">
+            <div class="city-pill"><b>NYC</b><span>4–6 DAYS</span></div>
+            <div class="city-pill"><b>LOS ANGELES</b><span>4–6 DAYS</span></div>
+            <div class="city-pill"><b>LONDON</b><span>3–5 DAYS</span></div>
+            <div class="city-pill"><b>DUBAI</b><span>2–4 DAYS</span></div>
+            <div class="city-pill"><b>TOKYO</b><span>4–6 DAYS</span></div>
+            <div class="city-pill"><b>JAIPUR</b><span>ATELIER HQ</span></div>
+          </div>
+        </div>
+        <div class="global-cards rv">
+          <a class="card" href="product.html?id=iced-cross">
+            <img data-i="cross" alt="Iced Cross">
+            <div class="card-info">
+              <h4>Iced Cross</h4>
+              <p>Signature Jaipur set</p>
+            </div>
+            <i class="sh"></i>
+          </a>
+          <a class="card" href="product.html?id=skeleton-watch">
+            <img data-i="wat4" alt="Skeleton Watch">
+            <div class="card-info">
+              <h4>Skeleton Watch</h4>
+              <p>Baguette bussdown</p>
+            </div>
+            <i class="sh"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Final CTA (100vh) -->
+    <section id="end">
+      <img data-i="h3" alt="">
+      <svg id="chain" viewBox="0 0 520 150" aria-hidden="true"></svg>
+      <h2>Your idea.<br><span class="o">Iced.</span></h2>
+      <p>Private enquiries, no checkout. Tell us the piece, the stones and the deadline.</p>
+      <div class="tags">
+        <span>NDA available</span>
+        <span>Worldwide shipping</span>
+        <span>Factory direct</span>
+        <span>Bulk &amp; private label</span>
+      </div>
+      <button type="button" class="btn open-modal-btn">Start a piece</button>
+    </section>
+
+    <!-- Bespoke Commission / Enquiry Modal Dialog -->
+    <dialog id="enquiry-modal" class="modal" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+
+        <div id="modal-form-view">
+          <div class="modal-tag">// BESPOKE COMMISSIONS · JAIPUR ATELIER</div>
+          <h2 id="modal-title" class="modal-title">Start a <span class="o">piece.</span></h2>
+          <p class="modal-desc">Send us your sketch, logo or reference. We confirm stone choices and deliver custom 3D CAD renders for approval before metal is cast.</p>
+
+          <form id="enquiry-form" class="modal-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="client-name">Your Name *</label>
+                <input type="text" id="client-name" name="name" placeholder="e.g. Travis S." required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="client-contact">Email / WhatsApp *</label>
+                <input type="text" id="client-contact" name="contact" placeholder="contact@domain.com or +1..." required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Piece Type</label>
+              <div class="form-chips">
+                <label class="chip"><input type="radio" name="piece_type" value="Pendant / Cross" checked><span>Pendant</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Cuban / Chain"><span>Cuban Chain</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Baguette Watch"><span>Watch</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Iced Ring"><span>Ring</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Full Grillz"><span>Grillz</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Custom Bespoke"><span>Other</span></label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="stone-pref">Metal &amp; Stone</label>
+                <select id="stone-pref" name="stone">
+                  <option value="VVS Moissanite / 925 Silver">VVS Moissanite · 925 Silver</option>
+                  <option value="VVS Moissanite / 10K Gold">VVS Moissanite · 10K Gold</option>
+                  <option value="VVS Moissanite / 14K Gold">VVS Moissanite · 14K Gold</option>
+                  <option value="Lab Diamond / 14K Gold" selected>Lab Diamond (VVS/D-F) · 14K Gold</option>
+                  <option value="Lab Diamond / 925 Silver">Lab Diamond · 925 Silver</option>
+                  <option value="Custom Mixed / Unsure">Custom Mixed / Recommend to me</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="budget-timeline">Budget / Deadline</label>
+                <input type="text" id="budget-timeline" name="budget" placeholder="e.g. $2.5K / Needed in 3 weeks">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="piece-notes">Design Notes &amp; Specs</label>
+              <textarea id="piece-notes" name="notes" rows="3" placeholder="Tell us about the piece: size in mm/inches, custom logos, fonts, stone layout, or link to reference image..."></textarea>
+            </div>
+
+            <label class="form-check">
+              <input type="checkbox" name="nda" checked>
+              <span>Keep this commission confidential under NDA (unreleased / private drop)</span>
+            </label>
+
+            <button type="submit" class="btn btn-submit">
+              <span>Submit Brief &amp; Request CAD</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="modal-success-view" class="modal-success" style="display: none;">
+          <div class="success-icon">✦</div>
+          <h3>Brief <span class="o">Locked In.</span></h3>
+          <p>Your commission brief has been routed directly to our Jaipur CAD atelier. A master setter will review your specifications and follow up within 24 hours.</p>
+          <div class="success-tags">
+            <span>NDA Protected</span>
+            <span>CAD Lead Time ~24h</span>
+            <span>Worldwide Shipping</span>
+          </div>
+          <button type="button" class="btn" id="modal-done-btn">Back to Atelier</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Footer -->
+    <footer>
+      <img data-i="logo" alt="ICEDFLX">
+      <span>Hip hop jewellery. Crafted in Jaipur.</span>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="index.html#c">Collections</a>
+        <a href="#end">Custom</a>
+      </div>
+    </footer>
+
+    <script src="assets.js"></script>
+    <script src="shared.js"></script>
+  </body>
+</html>
