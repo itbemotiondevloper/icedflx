@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>ICEDFLX — Custom Solutions &amp; Material Architecture</title>
+    <title>ICEDFLX — Bespoke Enquiries &amp; Atelier</title>
     <link rel="icon" type="image/png" href="Icedflx%20favicon.png">
     <link rel="apple-touch-icon" href="Icedflx%20favicon.png">
     <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
@@ -12,17 +12,170 @@
     <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
     <style>
-      .lead-meta {
-        font: 600 11px var(--m);
-        letter-spacing: .18em;
-        text-transform: uppercase;
-        color: var(--rose);
-        margin-bottom: 6px;
+      /* 1. Contact Hero (100vh) - Asymmetric Split Editorial Showcase */
+      #contact-hero {
+        height: 100vh;
+        height: 100svh;
+        box-sizing: border-box;
+        padding: calc(74px + 2vh) 5vw 4vh;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 4vw;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
       }
 
-      /* Section 1: Bespoke Solutions / Tiers (100vh) */
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .hero-left h1 {
+        font: 400 clamp(36px, 5vw, 74px) / .94 var(--d);
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #fff 15%, #9fb4c6 55%, #eef5fb 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 20px;
+      }
+
+      .hero-left p {
+        color: var(--smoke);
+        max-width: 480px;
+        font-size: clamp(14px, 1.1vw, 16px);
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero-right {
+        height: min(74vh, 600px);
+        display: flex;
+      }
+
+      .hero-frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: #0a0b10;
+      }
+
+      .hero-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      .hero-frame:hover img {
+        transform: scale(1.07);
+      }
+
+      .hero-frame:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 55%, rgba(7, 7, 10, .75));
+        pointer-events: none;
+      }
+
+      /* 2. Single-Screen Contact Stage (100vh) */
+      #contact-stage {
+        height: 100vh;
+        height: 100svh;
+        box-sizing: border-box;
+        padding: calc(74px + 2vh) 5vw 3.5vh;
+        display: grid;
+        grid-template-columns: 1fr 1.08fr;
+        gap: 4.5vw;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+        border-top: 1px solid var(--line);
+      }
+
+      .contact-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 2.5vh;
+      }
+
+      .contact-sub {
+        color: var(--smoke);
+        max-width: 480px;
+        font-size: clamp(13px, 1.05vw, 15px);
+        line-height: 1.6;
+        margin-top: 14px;
+      }
+
+      .channels-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+
+      .channel-box {
+        padding: 16px 18px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, .015);
+        transition: border-color .3s, background .3s;
+      }
+
+      .channel-box:hover {
+        background: rgba(214, 235, 255, .04);
+      }
+
+      .channel-box small {
+        display: block;
+        font: 600 10px var(--m);
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 4px;
+      }
+
+      .channel-box strong {
+        font: 500 13px var(--m);
+        color: var(--ice);
+        word-break: break-word;
+      }
+
+      .contact-card {
+        background: linear-gradient(165deg, #131620 0%, #08090d 100%);
+        border: 1px solid rgba(214, 235, 255, 0.2);
+        box-shadow: 0 30px 70px -15px rgba(0, 0, 0, .85), 0 0 40px rgba(159, 216, 255, .08);
+        border-radius: 8px;
+        padding: clamp(20px, 2.8vh, 32px) clamp(20px, 2.5vw, 32px);
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+      }
+
+      .contact-card .modal-form {
+        gap: 12px;
+      }
+
+      .contact-card .form-group textarea {
+        min-height: 62px;
+      }
+
+      /* 3. Bespoke Solutions / Tiers (100vh) */
       #solutions {
-        border-top: none;
+        border-top: 1px solid var(--line);
       }
 
       .sol-grid {
@@ -129,7 +282,7 @@
         margin-right: 6px;
       }
 
-      /* Section 2: Interactive Armor Spec Matrix (100vh) */
+      /* 4. Interactive Armor Spec Matrix (100vh) */
       #specs-matrix {
         border-top: 1px solid var(--line);
       }
@@ -247,7 +400,7 @@
       }
 
       .matrix-stage-info h3 {
-        font: 400 clamp(26px, 3vw, 44px) / 1 var(--d);
+        font: 400 clamp(22px, 2.6vw, 38px) / 1 var(--d);
         text-transform: uppercase;
         color: #fff;
         margin-bottom: 8px;
@@ -282,13 +435,194 @@
         color: var(--ice);
       }
 
+      /* 5. Reviews */
+      #r {
+        border-top: 1px solid var(--line);
+      }
+
+      .rvw {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4vw;
+        margin-top: 8vh;
+      }
+
+      .qd {
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+      }
+
+      .qd s {
+        text-decoration: none;
+        color: var(--rose);
+        letter-spacing: .2em;
+      }
+
+      .qd p {
+        font: 500 clamp(20px, 2vw, 28px) / 1.35 var(--m);
+        margin: 16px 0 20px;
+      }
+
+      .qd span {
+        color: var(--smoke);
+        font-size: 13px;
+      }
+
+      /* 6. FAQ Section */
+      .faq {
+        display: grid;
+        grid-template-columns: 0.85fr 1.4fr;
+        gap: 6vw;
+        align-items: start;
+      }
+
+      .faq-left {
+        position: sticky;
+        top: 18vh;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--line);
+      }
+
+      .faq-row {
+        border-bottom: 1px solid var(--line);
+        transition: background .3s;
+      }
+
+      .faq-row summary {
+        cursor: pointer;
+        list-style: none;
+        display: grid;
+        grid-template-columns: 44px 1fr 32px;
+        align-items: center;
+        gap: 16px;
+        padding: 26px 0;
+        user-select: none;
+        transition: padding .3s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      .faq-row summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-row:hover summary {
+        padding-left: 8px;
+      }
+
+      .faq-num {
+        font: 400 20px / 1 var(--d);
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(214, 235, 255, .4);
+        transition: -webkit-text-stroke-color .3s;
+      }
+
+      .faq-row:hover .faq-num,
+      .faq-row[open] .faq-num {
+        -webkit-text-stroke-color: var(--rose);
+      }
+
+      .faq-q {
+        font: 500 clamp(17px, 1.6vw, 22px) / 1.35 var(--m);
+        color: var(--ice);
+        transition: color .3s;
+      }
+
+      .faq-row:hover .faq-q,
+      .faq-row[open] .faq-q {
+        color: #fff;
+      }
+
+      .faq-cross {
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        justify-self: end;
+      }
+
+      .faq-cross:before,
+      .faq-cross:after {
+        content: "";
+        position: absolute;
+        background: var(--ice);
+        transition: transform .35s cubic-bezier(.2, .8, .2, 1), background .35s;
+      }
+
+      .faq-cross:before {
+        width: 14px;
+        height: 1.5px;
+      }
+
+      .faq-cross:after {
+        width: 1.5px;
+        height: 14px;
+      }
+
+      .faq-row:hover .faq-cross:before,
+      .faq-row:hover .faq-cross:after {
+        background: var(--rose);
+      }
+
+      .faq-row[open] .faq-cross {
+        transform: rotate(45deg);
+      }
+
+      .faq-row[open] .faq-cross:before,
+      .faq-row[open] .faq-cross:after {
+        background: var(--rose);
+      }
+
+      .faq-ans {
+        padding: 0 44px 26px 60px;
+      }
+
+      .faq-ans p {
+        color: var(--smoke);
+        font: 400 15px / 1.65 var(--m);
+        max-width: 640px;
+      }
+
       @media (max-width: 820px) {
-        .sol-grid,
-        .matrix-grid {
+        #contact-hero,
+        #contact-stage {
+          height: auto;
+          min-height: 100vh;
           grid-template-columns: 1fr;
+          padding: 12vh 5vw 6vh;
+          gap: 4vh;
+        }
+        .hero-right {
+          height: 44vh;
+        }
+        .channels-grid,
+        .sol-grid,
+        .matrix-grid,
+        .rvw,
+        .faq {
+          grid-template-columns: 1fr;
+        }
+        .contact-card {
+          max-height: none;
         }
         .matrix-stage {
           min-height: 360px;
+        }
+        .faq-left {
+          position: static;
+          margin-bottom: 6vh;
+        }
+        .faq-row summary {
+          grid-template-columns: 36px 1fr 28px;
+          gap: 12px;
+          padding: 20px 0;
+        }
+        .faq-ans {
+          padding: 0 0 20px 48px;
         }
       }
     </style>
@@ -317,10 +651,136 @@
         <li><a href="gallery.html">Lookbox</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <button type="button" class="btn open-modal-btn">Enquire</button>
+      <a class="btn" href="enquiries.html">Enquire</a>
     </nav>
 
-    <!-- Section 1: Bespoke Solutions / Commission Tiers (100vh) -->
+    <!-- 1. Hero Section (100vh) -->
+    <header id="contact-hero">
+      <div class="hero-left rv">
+        <h1>Direct<br>to the<br><span class="o">bench.</span></h1>
+        <p>No middlemen, no retail markups. Connect directly with our Jaipur CAD engineers and master setters for 1-of-1 custom pieces, capsule drops, and private-label runs.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact-stage">Start a Brief</a>
+          <a class="btn btn-ghost" href="products.html">Explore Vault</a>
+        </div>
+      </div>
+
+      <div class="hero-right rv">
+        <div class="hero-frame">
+          <img data-i="cross" alt="Rose gold diamond cross pendant">
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Contact Stage & Form (100vh) -->
+    <section id="contact-stage">
+      <div class="contact-left rv">
+        <div>
+          <h2>Let's build <span class="o">your ice.</span></h2>
+          <p class="contact-sub">No public cart, no middlemen. Share your concept, dimensions, or logo—our Jaipur CAD engineers deliver photoreal 3D renders within 24 hours before a single gram is cast.</p>
+        </div>
+
+        <div class="channels-grid">
+          <div class="channel-box">
+            <small>Atelier Email</small>
+            <strong>atelier@icedflx.com</strong>
+          </div>
+          <div class="channel-box">
+            <small>CAD Lead Time</small>
+            <strong>24–48 Hours</strong>
+          </div>
+          <div class="channel-box">
+            <small>Workshop</small>
+            <strong>Johari Bazaar, Jaipur</strong>
+          </div>
+          <div class="channel-box">
+            <small>Security</small>
+            <strong>NDA &amp; Insured Courier</strong>
+          </div>
+        </div>
+
+        <div class="tags" style="justify-content: flex-start; margin-bottom: 0;">
+          <span>NDA available</span>
+          <span>Worldwide shipping</span>
+          <span>Factory direct</span>
+        </div>
+      </div>
+
+      <div class="contact-card rv">
+        <div id="page-form-view">
+          <form id="page-enquiry-form" class="modal-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-name">Your Name *</label>
+                <input type="text" id="c-name" name="name" placeholder="e.g. Travis S." required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="c-contact">Email / WhatsApp *</label>
+                <input type="text" id="c-contact" name="contact" placeholder="contact@domain.com or +1..." required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Piece Type</label>
+              <div class="form-chips">
+                <label class="chip"><input type="radio" name="piece_type" value="Pendant / Cross" checked><span>Pendant</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Cuban / Chain"><span>Cuban Chain</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Baguette Watch"><span>Watch</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Iced Ring"><span>Ring</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Full Grillz"><span>Grillz</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Custom Bespoke"><span>Other</span></label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-stone">Metal &amp; Stone</label>
+                <select id="c-stone" name="stone">
+                  <option value="VVS Moissanite / 925 Silver">VVS Moissanite · 925 Silver</option>
+                  <option value="VVS Moissanite / 10K Gold">VVS Moissanite · 10K Gold</option>
+                  <option value="VVS Moissanite / 14K Gold">VVS Moissanite · 14K Gold</option>
+                  <option value="Lab Diamond / 14K Gold" selected>Lab Diamond (VVS/D-F) · 14K Gold</option>
+                  <option value="Lab Diamond / 925 Silver">Lab Diamond · 925 Silver</option>
+                  <option value="Custom Mixed / Unsure">Custom Mixed / Recommend to me</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="c-budget">Budget / Deadline</label>
+                <input type="text" id="c-budget" name="budget" placeholder="e.g. $2.5K / 3 weeks">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="c-notes">Design Notes &amp; Specs</label>
+              <textarea id="c-notes" name="notes" rows="2" placeholder="Dimensions, logos, stone layout, or reference notes..."></textarea>
+            </div>
+
+            <label class="form-check">
+              <input type="checkbox" name="nda" checked>
+              <span>Keep this commission confidential under NDA</span>
+            </label>
+
+            <button type="submit" class="btn btn-submit">
+              <span>Submit Brief &amp; Request CAD</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="page-success-view" class="modal-success" style="display: none;">
+          <div class="success-icon">✦</div>
+          <h3>Brief <span class="o">Locked In.</span></h3>
+          <p>Your commission brief has been routed directly to our Jaipur CAD atelier. A master setter will review your specifications and follow up within 24 hours.</p>
+          <div class="success-tags">
+            <span>NDA Protected</span>
+            <span>CAD Lead Time ~24h</span>
+            <span>Worldwide Shipping</span>
+          </div>
+          <button type="button" class="btn" id="page-reset-btn">Send Another Brief</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bespoke Solutions / Commission Tiers (100vh) -->
     <section class="screen-sec" id="solutions">
       <div>
         <h2 class="rv">Built for <span class="o">every flex.</span></h2>
@@ -373,7 +833,7 @@
       </div>
     </section>
 
-    <!-- Section 2: Interactive Armor Spec Matrix (100vh) -->
+    <!-- 4. Interactive Armor Spec Matrix (100vh) -->
     <section class="screen-sec" id="specs-matrix">
       <div>
         <h2 class="rv">Choose your <span class="o">armor.</span></h2>
@@ -425,7 +885,95 @@
       </div>
     </section>
 
-    <!-- Section 3: Bespoke CTA (100vh) -->
+    <!-- 5. Reviews Section -->
+    <section class="sec" id="r">
+      <h2 class="rv">Straight <span class="o">from the plug.</span></h2>
+      <div class="rvw rv">
+        <div class="qd">
+          <s>★★★★★</s>
+          <p>Clean CAD, and the piece hit harder in person than in the render.</p>
+          <span>Placeholder · Artist, NYC</span>
+        </div>
+        <div class="qd">
+          <s>★★★★★</s>
+          <p>Every stone sat perfectly and it arrived early.</p>
+          <span>Placeholder · Label owner, LA</span>
+        </div>
+        <div class="qd">
+          <s>★★★★★</s>
+          <p>Our merch drop sold out in a weekend.</p>
+          <span>Placeholder · Brand, London</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ Section -->
+    <section class="sec" id="q" style="border-top: 1px solid var(--line);">
+      <div class="faq">
+        <div class="faq-left rv">
+          <h2>Ask <span class="o">away.</span></h2>
+        </div>
+
+        <div class="faq-list rv">
+          <details class="faq-row" open>
+            <summary>
+              <span class="faq-num">01</span>
+              <span class="faq-q">Can you make a piece from my sketch?</span>
+              <i class="faq-cross"></i>
+            </summary>
+            <div class="faq-ans">
+              <p>Yes. Send a sketch, logo or photo with your size and stone style, and we return CAD for approval.</p>
+            </div>
+          </details>
+
+          <details class="faq-row">
+            <summary>
+              <span class="faq-num">02</span>
+              <span class="faq-q">How long does a custom piece take?</span>
+              <i class="faq-cross"></i>
+            </summary>
+            <div class="faq-ans">
+              <p>It depends on complexity and revisions. We confirm a timeline after reviewing your brief.</p>
+            </div>
+          </details>
+
+          <details class="faq-row">
+            <summary>
+              <span class="faq-num">03</span>
+              <span class="faq-q">Do you ship worldwide?</span>
+              <i class="faq-cross"></i>
+            </summary>
+            <div class="faq-ans">
+              <p>Yes. Made in Jaipur, shipped to clients around the world.</p>
+            </div>
+          </details>
+
+          <details class="faq-row">
+            <summary>
+              <span class="faq-num">04</span>
+              <span class="faq-q">Is my design kept private?</span>
+              <i class="faq-cross"></i>
+            </summary>
+            <div class="faq-ans">
+              <p>Unreleased designs can be covered by an NDA before we start.</p>
+            </div>
+          </details>
+
+          <details class="faq-row">
+            <summary>
+              <span class="faq-num">05</span>
+              <span class="faq-q">Do you do bulk or private label?</span>
+              <i class="faq-cross"></i>
+            </summary>
+            <div class="faq-ans">
+              <p>Yes. Share your volume and timeline and we’ll quote it.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Bespoke CTA (100vh) -->
     <section id="end">
       <img data-i="h3" alt="">
       <svg id="chain" viewBox="0 0 520 150" aria-hidden="true"></svg>
@@ -526,10 +1074,8 @@
       <img data-i="logo" alt="ICEDFLX">
       <span>Hip hop jewellery. Crafted in Jaipur.</span>
       <div>
-        <a href="about.html">About</a>
-        <a href="products.html">Products</a>
-        <a href="gallery.html">Lookbox</a>
-        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
       </div>
     </footer>
 
@@ -537,6 +1083,27 @@
     <script src="shared.js"></script>
     <script>
       (function () {
+        // Inline form handler
+        const form = document.querySelector('#page-enquiry-form');
+        const formView = document.querySelector('#page-form-view');
+        const successView = document.querySelector('#page-success-view');
+        const resetBtn = document.querySelector('#page-reset-btn');
+
+        if (form) {
+          form.addEventListener('submit', e => {
+            e.preventDefault();
+            formView.style.display = 'none';
+            successView.style.display = 'block';
+            form.reset();
+          });
+        }
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            successView.style.display = 'none';
+            formView.style.display = 'block';
+          });
+        }
+
         // Interactive Armor Spec Matrix switcher
         const MAT_SPECS = {
           dia: {

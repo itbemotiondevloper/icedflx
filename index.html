@@ -1487,10 +1487,9 @@
       }
 
       footer {
-        display: flex;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
         align-items: center;
-        flex-wrap: wrap;
         gap: 18px;
         padding: 34px 5vw;
         border-top: 1px solid var(--line);
@@ -1499,6 +1498,15 @@
 
       footer img {
         width: 90px;
+        justify-self: start;
+      }
+
+      footer span {
+        text-align: center;
+      }
+
+      footer div {
+        justify-self: end;
       }
 
       footer a {
@@ -1702,7 +1710,7 @@
         <li><a href="gallery.html">Lookbox</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <button type="button" class="btn open-modal-btn">Enquire</button>
+      <a class="btn" href="enquiries.html">Enquire</a>
     </nav>
 
     <!-- Hero Section -->
@@ -2169,10 +2177,8 @@
       <img data-i="logo" alt="ICEDFLX">
       <span>Hip hop jewellery. Crafted in Jaipur.</span>
       <div>
-        <a href="about.html">About</a>
-        <a href="products.html">Products</a>
-        <a href="gallery.html">Lookbox</a>
-        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
       </div>
     </footer>
 

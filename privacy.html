@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ICEDFLX — Privacy Policy</title>
+    <link rel="icon" type="image/png" href="Icedflx%20favicon.png">
+    <link rel="apple-touch-icon" href="Icedflx%20favicon.png">
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+      .legal-wrap {
+        min-height: 100vh;
+        padding: calc(74px + 6vh) 5vw 10vh;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .legal-wrap h1 {
+        font: 400 clamp(32px, 4.4vw, 64px) / .96 var(--d);
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #fff 15%, #9fb4c6 55%, #eef5fb 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 16px;
+      }
+
+      .legal-lead {
+        color: var(--smoke);
+        max-width: 640px;
+        font-size: 15px;
+        margin-bottom: 6vh;
+      }
+
+      .legal-list {
+        border-top: 1px solid var(--line);
+      }
+
+      .legal-block {
+        border-bottom: 1px solid var(--line);
+        padding: 32px 0;
+        display: grid;
+        grid-template-columns: .4fr 1.6fr;
+        gap: 3vw;
+        align-items: start;
+      }
+
+      .legal-num {
+        font: 400 28px / 1 var(--d);
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(214, 235, 255, .45);
+      }
+
+      .legal-block h3 {
+        font: 400 clamp(18px, 1.8vw, 24px) / 1.15 var(--d);
+        text-transform: uppercase;
+        color: var(--ice);
+        margin-bottom: 10px;
+      }
+
+      .legal-block p {
+        color: var(--smoke);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 820px) {
+        .legal-block {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cur" id="cur"></div>
+
+    <!-- Navigation Header -->
+    <nav>
+      <a href="index.html">
+        <img data-i="logo" alt="ICEDFLX">
+      </a>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="gallery.html">Lookbox</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="btn" href="enquiries.html">Enquire</a>
+    </nav>
+
+    <main class="legal-wrap">
+      <h1 class="rv">Privacy <span class="o">policy.</span></h1>
+      <p class="legal-lead rv">Your sketches, unreleased drops, and personal commission details are treated with strict atelier confidentiality.</p>
+
+      <div class="legal-list rv">
+        <section class="legal-block">
+          <div class="legal-num">01</div>
+          <div>
+            <h3>Information We Collect</h3>
+            <p>When you submit a commission brief or enquiry, we collect only the contact details (name, email, or WhatsApp), design references, sizing specs, and shipping information needed to prepare 3D CAD renders and fulfill your piece.</p>
+          </div>
+        </section>
+
+        <section class="legal-block">
+          <div class="legal-num">02</div>
+          <div>
+            <h3>NDA &amp; Unreleased Designs</h3>
+            <p>All custom sketches, brand logos, and 3D CAD files shared with our Jaipur atelier remain confidential. When NDA protection is requested, your artwork is never published in our Lookbox or shared with third parties.</p>
+          </div>
+        </section>
+
+        <section class="legal-block">
+          <div class="legal-num">03</div>
+          <div>
+            <h3>Courier &amp; Dispatch Privacy</h3>
+            <p>Shipping details are shared strictly with insured international logistics partners (DHL Express / FedEx Priority) solely to complete delivery and signature confirmation.</p>
+          </div>
+        </section>
+
+        <section class="legal-block">
+          <div class="legal-num">04</div>
+          <div>
+            <h3>Data Retention &amp; Contact</h3>
+            <p>You may request deletion of your commission records or CAD files at any time by emailing atelier@icedflx.com.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bespoke Commission / Enquiry Modal Dialog -->
+    <dialog id="enquiry-modal" class="modal" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+
+        <div id="modal-form-view">
+          <h2 id="modal-title" class="modal-title">Start a <span class="o">piece.</span></h2>
+          <p class="modal-desc">Send us your sketch, logo or reference. We confirm stone choices and deliver custom 3D CAD renders for approval before metal is cast.</p>
+
+          <form id="enquiry-form" class="modal-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="client-name">Your Name *</label>
+                <input type="text" id="client-name" name="name" placeholder="e.g. Travis S." required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="client-contact">Email / WhatsApp *</label>
+                <input type="text" id="client-contact" name="contact" placeholder="contact@domain.com or +1..." required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Piece Type</label>
+              <div class="form-chips">
+                <label class="chip"><input type="radio" name="piece_type" value="Pendant / Cross" checked><span>Pendant</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Cuban / Chain"><span>Cuban Chain</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Baguette Watch"><span>Watch</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Iced Ring"><span>Ring</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Full Grillz"><span>Grillz</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Custom Bespoke"><span>Other</span></label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="stone-pref">Metal &amp; Stone</label>
+                <select id="stone-pref" name="stone">
+                  <option value="VVS Moissanite / 925 Silver">VVS Moissanite · 925 Silver</option>
+                  <option value="VVS Moissanite / 10K Gold">VVS Moissanite · 10K Gold</option>
+                  <option value="VVS Moissanite / 14K Gold">VVS Moissanite · 14K Gold</option>
+                  <option value="Lab Diamond / 14K Gold" selected>Lab Diamond (VVS/D-F) · 14K Gold</option>
+                  <option value="Lab Diamond / 925 Silver">Lab Diamond · 925 Silver</option>
+                  <option value="Custom Mixed / Unsure">Custom Mixed / Recommend to me</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="budget-timeline">Budget / Deadline</label>
+                <input type="text" id="budget-timeline" name="budget" placeholder="e.g. $2.5K / Needed in 3 weeks">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="piece-notes">Design Notes &amp; Specs</label>
+              <textarea id="piece-notes" name="notes" rows="3" placeholder="Tell us about the piece: size in mm/inches, custom logos, fonts, stone layout, or link to reference image..."></textarea>
+            </div>
+
+            <label class="form-check">
+              <input type="checkbox" name="nda" checked>
+              <span>Keep this commission confidential under NDA (unreleased / private drop)</span>
+            </label>
+
+            <button type="submit" class="btn btn-submit">
+              <span>Submit Brief &amp; Request CAD</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="modal-success-view" class="modal-success" style="display: none;">
+          <div class="success-icon">✦</div>
+          <h3>Brief <span class="o">Locked In.</span></h3>
+          <p>Your commission brief has been routed directly to our Jaipur CAD atelier. A master setter will review your specifications and follow up within 24 hours.</p>
+          <div class="success-tags">
+            <span>NDA Protected</span>
+            <span>CAD Lead Time ~24h</span>
+            <span>Worldwide Shipping</span>
+          </div>
+          <button type="button" class="btn" id="modal-done-btn">Done</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Footer -->
+    <footer>
+      <img data-i="logo" alt="ICEDFLX">
+      <span>Hip hop jewellery. Crafted in Jaipur.</span>
+      <div>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </footer>
+
+    <script src="assets.js"></script>
+    <script src="shared.js"></script>
+  </body>
+</html>

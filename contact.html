@@ -58,27 +58,18 @@
       }
 
       .hero-right {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        height: min(72vh, 580px);
-        align-items: stretch;
+        height: min(74vh, 600px);
+        display: flex;
       }
 
       .hero-frame {
         position: relative;
+        width: 100%;
+        height: 100%;
         overflow: hidden;
         border-radius: 6px;
         border: 1px solid var(--line);
         background: #0a0b10;
-      }
-
-      .hero-frame:first-child {
-        transform: translateY(-16px);
-      }
-
-      .hero-frame:last-child {
-        transform: translateY(16px);
       }
 
       .hero-frame img {
@@ -258,7 +249,7 @@
         <li><a href="gallery.html">Lookbox</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
-      <button type="button" class="btn open-modal-btn">Enquire</button>
+      <a class="btn" href="enquiries.html">Enquire</a>
     </nav>
 
     <!-- Hero Section (100vh) -->
@@ -275,9 +266,6 @@
       <div class="hero-right rv">
         <div class="hero-frame">
           <img data-i="cross" alt="Rose gold diamond cross pendant">
-        </div>
-        <div class="hero-frame">
-          <img data-i="wat4" alt="Baguette-set skeleton watch">
         </div>
       </div>
     </header>
@@ -476,10 +464,8 @@
       <img data-i="logo" alt="ICEDFLX">
       <span>Hip hop jewellery. Crafted in Jaipur.</span>
       <div>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="products.html">Products</a>
-        <a href="gallery.html">Lookbox</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
       </div>
     </footer>
 
