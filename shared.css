@@ -6,7 +6,7 @@
   --rose: #e8b296;
   --smoke: #9096a3;
   --line: rgba(214, 235, 255, .16);
-  --d: 'Saira Stencil One', 'Arial Black', Impact, sans-serif;
+  --d: 'Ethnocentric Rg', 'Ethnocentric', 'Saira Stencil One', 'Arial Black', Impact, sans-serif;
   --m: 'Saira', 'Arial', sans-serif;
   color-scheme: dark;
   box-sizing: border-box;
@@ -150,6 +150,10 @@ button:focus-visible {
 }
 
 /* Typography & Accents */
+h1, h2, h3, h4 {
+  font-family: var(--d);
+}
+
 h2 {
   font: 400 clamp(32px, 4.4vw, 68px) / .95 var(--d);
   letter-spacing: .01em;

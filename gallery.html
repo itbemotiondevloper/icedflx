@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ICEDFLX — Street Lookbox</title>
+    <link rel="icon" type="image/png" href="Icedflx%20favicon.png">
+    <link rel="apple-touch-icon" href="Icedflx%20favicon.png">
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+      /* Gallery Hero (100vh) */
+      #gallery-hero {
+        height: 100vh;
+        height: 100svh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        padding: calc(74px + 4vh) 5vw 7vh;
+      }
+
+      #gallery-hero .bg-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+
+      #gallery-hero .bg-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .52;
+        transform: scale(1.04);
+        animation: galZoom 18s ease-in-out infinite alternate;
+      }
+
+      @keyframes galZoom {
+        to { transform: scale(1.12); }
+      }
+
+      #gallery-hero:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: radial-gradient(circle at 70% 30%, rgba(7, 7, 10, .25), var(--ink) 88%),
+                    linear-gradient(180deg, rgba(7, 7, 10, .7) 0%, transparent 30%, var(--ink) 98%);
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 920px;
+      }
+
+      .eyebrow {
+        font: 600 12px var(--m);
+        letter-spacing: .22em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 14px;
+      }
+
+      .hero-inner h1 {
+        font: 400 clamp(38px, 5.6vw, 82px) / .94 var(--d);
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #fff 15%, #9fb4c6 55%, #eef5fb 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 20px;
+      }
+
+      .hero-inner p {
+        color: var(--smoke);
+        max-width: 560px;
+        font-size: clamp(14px, 1.15vw, 17px);
+        margin-bottom: 28px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      /* Lookbox Full Grid Section */
+      #gallery-vault {
+        min-height: 100vh;
+        min-height: 100svh;
+        box-sizing: border-box;
+        padding: calc(74px + 3vh) 5vw 8vh;
+        display: flex;
+        flex-direction: column;
+        gap: 4vh;
+        position: relative;
+        border-top: 1px solid var(--line);
+      }
+
+      .gal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .gal-meta {
+        font: 600 11px var(--m);
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 6px;
+      }
+
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        background: rgba(255, 255, 255, .02);
+        border: 1px solid var(--line);
+        color: var(--smoke);
+        font: 500 11px var(--m);
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        padding: 9px 16px;
+        border-radius: 3px;
+        cursor: pointer;
+        transition: all .3s;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--ice);
+        color: var(--ice);
+      }
+
+      .filter-btn.active {
+        border-color: var(--rose);
+        color: #fff;
+        background: rgba(232, 178, 150, .14);
+        box-shadow: 0 0 16px rgba(232, 178, 150, .18);
+      }
+
+      .gal-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        width: 100%;
+      }
+
+      .gal-grid .card {
+        aspect-ratio: 3 / 4;
+        width: 100%;
+        border: 1px solid rgba(214, 235, 255, .1);
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .card-top {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .card-cat {
+        font: 600 10px var(--m);
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        background: rgba(7, 7, 10, .72);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(8px);
+        color: var(--ice);
+        border-radius: 2px;
+      }
+
+      /* Lightbox Modal */
+      .lightbox {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--ice);
+        max-width: 820px;
+        width: min(92vw, 820px);
+        margin: auto;
+        position: fixed;
+        inset: 0;
+        z-index: 110;
+      }
+
+      .lightbox::backdrop {
+        background: rgba(5, 5, 8, .9);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .lb-box {
+        background: #0b0c12;
+        border: 1px solid rgba(214, 235, 255, .2);
+        border-radius: 8px;
+        overflow: hidden;
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+      }
+
+      .lb-img-wrap {
+        background: #07070a;
+        height: min(76vh, 560px);
+      }
+
+      .lb-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .lb-info {
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .lb-info h3 {
+        font: 400 clamp(22px, 2.4vw, 32px) / 1.05 var(--d);
+        text-transform: uppercase;
+        color: #fff;
+        margin: 10px 0 12px;
+      }
+
+      .lb-info p {
+        color: var(--smoke);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 820px) {
+        #gallery-vault {
+          padding: 12vh 5vw 6vh;
+          gap: 3vh;
+        }
+        .gal-grid {
+          grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+          gap: 12px;
+        }
+        .lb-box {
+          grid-template-columns: 1fr;
+        }
+        .lb-img-wrap {
+          height: 44vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute;">
+      <defs>
+        <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" />
+          <stop offset=".5" stop-color="#9fd8ff" />
+          <stop offset="1" stop-color="#e8f6ff" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="cur" id="cur"></div>
+
+    <!-- Navigation Header -->
+    <nav>
+      <a href="index.html">
+        <img data-i="logo" alt="ICEDFLX">
+      </a>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="gallery.html" class="active">Lookbox</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button type="button" class="btn open-modal-btn">Enquire</button>
+    </nav>
+
+    <!-- Hero Section (100vh) -->
+    <header id="gallery-hero">
+      <div class="bg-wrap">
+        <img data-i="h2" alt="ICEDFLX street lookbox photography">
+      </div>
+      <div class="hero-inner rv">
+        <h1>Seen on <span class="o">the street.</span></h1>
+        <p>Every frame from our Jaipur workshop and night street shoots—baguette bussdowns, solid gold links, custom grillz, and macro diamond studies.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#gallery-vault">Open Lookbox</a>
+          <button type="button" class="btn btn-ghost open-modal-btn">Start a Piece</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Lookbox Full Grid Section -->
+    <section id="gallery-vault">
+      <div class="gal-header">
+        <div>
+          <h2>The <span class="o">lookbox.</span></h2>
+        </div>
+        <div class="filter-bar" id="gal-filters">
+          <button type="button" class="filter-btn active" data-cat="All">All</button>
+          <button type="button" class="filter-btn" data-cat="Editorial">Editorial</button>
+          <button type="button" class="filter-btn" data-cat="Pendants & Chains">Pendants &amp; Chains</button>
+          <button type="button" class="filter-btn" data-cat="Watches">Watches</button>
+          <button type="button" class="filter-btn" data-cat="Rings & Grillz">Rings &amp; Grillz</button>
+          <button type="button" class="filter-btn" data-cat="Materials">Materials</button>
+        </div>
+      </div>
+
+      <div class="gal-grid" id="gal-grid"></div>
+    </section>
+
+    <!-- Lightbox Preview Dialog -->
+    <dialog id="lightbox" class="lightbox">
+      <div class="lb-box">
+        <button type="button" class="modal-close" id="lb-close" aria-label="Close preview">&times;</button>
+        <div class="lb-img-wrap">
+          <img id="lb-img" alt="">
+        </div>
+        <div class="lb-info">
+          <div>
+            <div class="gal-meta" id="lb-cat">EDITORIAL</div>
+            <h3 id="lb-title">Bolt Stack</h3>
+            <p id="lb-desc"></p>
+          </div>
+          <button type="button" class="btn" id="lb-enquire">Commission Similar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Final CTA (100vh) -->
+    <section id="end">
+      <img data-i="h3" alt="">
+      <svg id="chain" viewBox="0 0 520 150" aria-hidden="true"></svg>
+      <h2>Your idea.<br><span class="o">Iced.</span></h2>
+      <p>Private enquiries, no checkout. Tell us the piece, the stones and the deadline.</p>
+      <div class="tags">
+        <span>NDA available</span>
+        <span>Worldwide shipping</span>
+        <span>Factory direct</span>
+        <span>Bulk &amp; private label</span>
+      </div>
+      <button type="button" class="btn open-modal-btn">Start a piece</button>
+    </section>
+
+    <!-- Bespoke Commission / Enquiry Modal Dialog -->
+    <dialog id="enquiry-modal" class="modal" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+
+        <div id="modal-form-view">
+          <h2 id="modal-title" class="modal-title">Start a <span class="o">piece.</span></h2>
+          <p class="modal-desc">Send us your sketch, logo or reference. We confirm stone choices and deliver custom 3D CAD renders for approval before metal is cast.</p>
+
+          <form id="enquiry-form" class="modal-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="client-name">Your Name *</label>
+                <input type="text" id="client-name" name="name" placeholder="e.g. Travis S." required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="client-contact">Email / WhatsApp *</label>
+                <input type="text" id="client-contact" name="contact" placeholder="contact@domain.com or +1..." required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Piece Type</label>
+              <div class="form-chips">
+                <label class="chip"><input type="radio" name="piece_type" value="Pendant / Cross" checked><span>Pendant</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Cuban / Chain"><span>Cuban Chain</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Baguette Watch"><span>Watch</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Iced Ring"><span>Ring</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Full Grillz"><span>Grillz</span></label>
+                <label class="chip"><input type="radio" name="piece_type" value="Custom Bespoke"><span>Other</span></label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="stone-pref">Metal &amp; Stone</label>
+                <select id="stone-pref" name="stone">
+                  <option value="VVS Moissanite / 925 Silver">VVS Moissanite · 925 Silver</option>
+                  <option value="VVS Moissanite / 10K Gold">VVS Moissanite · 10K Gold</option>
+                  <option value="VVS Moissanite / 14K Gold">VVS Moissanite · 14K Gold</option>
+                  <option value="Lab Diamond / 14K Gold" selected>Lab Diamond (VVS/D-F) · 14K Gold</option>
+                  <option value="Lab Diamond / 925 Silver">Lab Diamond · 925 Silver</option>
+                  <option value="Custom Mixed / Unsure">Custom Mixed / Recommend to me</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="budget-timeline">Budget / Deadline</label>
+                <input type="text" id="budget-timeline" name="budget" placeholder="e.g. $2.5K / Needed in 3 weeks">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="piece-notes">Design Notes &amp; Specs</label>
+              <textarea id="piece-notes" name="notes" rows="3" placeholder="Tell us about the piece: size in mm/inches, custom logos, fonts, stone layout, or link to reference image..."></textarea>
+            </div>
+
+            <label class="form-check">
+              <input type="checkbox" name="nda" checked>
+              <span>Keep this commission confidential under NDA (unreleased / private drop)</span>
+            </label>
+
+            <button type="submit" class="btn btn-submit">
+              <span>Submit Brief &amp; Request CAD</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="modal-success-view" class="modal-success" style="display: none;">
+          <div class="success-icon">✦</div>
+          <h3>Brief <span class="o">Locked In.</span></h3>
+          <p>Your commission brief has been routed directly to our Jaipur CAD atelier. A master setter will review your specifications and follow up within 24 hours.</p>
+          <div class="success-tags">
+            <span>NDA Protected</span>
+            <span>CAD Lead Time ~24h</span>
+            <span>Worldwide Shipping</span>
+          </div>
+          <button type="button" class="btn" id="modal-done-btn">Back to Gallery</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Footer -->
+    <footer>
+      <img data-i="logo" alt="ICEDFLX">
+      <span>Hip hop jewellery. Crafted in Jaipur.</span>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </footer>
+
+    <script src="assets.js"></script>
+    <script src="shared.js"></script>
+    <script>
+      (function () {
+        const GALLERY_ITEMS = [
+          { key: 'h1', title: 'Bolt Stack', cat: 'Editorial', desc: 'Lightning-bolt chain, ring and bracelet captured in golden-hour light.' },
+          { key: 'h2', title: 'Baguette Set', cat: 'Editorial', desc: 'Baguette-set watch, chains and rings paired with matte onyx inlay.' },
+          { key: 'h3', title: 'Cuban Fist', cat: 'Editorial', desc: 'Fist of iced Cuban and emerald-cut rings on a night street.' },
+          { key: 'h4', title: 'Skyline Rose', cat: 'Editorial', desc: 'Rose gold iced watch, bracelet and ring against a night skyline.' },
+          { key: 'cross', title: 'Iced Cross', cat: 'Pendants & Chains', desc: 'Two-tone rose & white gold diamond cross pendant on a heavy Cuban bail.' },
+          { key: 'neck', title: 'Lightning Chain', cat: 'Pendants & Chains', desc: 'Articulated interlocking lightning links flooded with D-color stones.' },
+          { key: 'cuff', title: 'Onyx Link', cat: 'Pendants & Chains', desc: 'High-contrast baguette stones set against hand-cut black onyx plates.' },
+          { key: 'brace', title: 'Iced Wrist Link', cat: 'Pendants & Chains', desc: 'Heavyweight iced link bracelet with concealed double-lock box clasp.' },
+          { key: 'wat4', title: 'Skeleton Watch', cat: 'Watches', desc: 'Open-worked automatic skeleton timepiece flooded with baguette stones.' },
+          { key: 'watch', title: 'Baguette Bezel Watch', cat: 'Watches', desc: 'Tapered baguette bezel and pavé integrated bracelet.' },
+          { key: 'grill', title: 'Full Set Grillz', cat: 'Rings & Grillz', desc: 'Custom-molded 8-on-8 diamond grillz in rose and white gold.' },
+          { key: 'ring4', title: 'Bolt Ring', cat: 'Rings & Grillz', desc: 'Angular lightning-series statement ring in rose gold.' },
+          { key: 'signet', title: 'Gem Signet', cat: 'Rings & Grillz', desc: 'Oversized radiant-cut center stone with baguette halo and pavé shoulders.' },
+          { key: 'knuck', title: 'Cuban Ring Stack', cat: 'Rings & Grillz', desc: 'Iced Cuban eternity bands stacked with architectural emerald-cut rings.' },
+          { key: 'rings', title: 'Signet Pair', cat: 'Rings & Grillz', desc: 'Matched pair of heavy solid-cast statement rings.' },
+          { key: 'mat_dia', title: 'Lab Diamonds', cat: 'Materials', desc: 'VVS1 D–F lab-grown diamonds sorted for maximum fire.' },
+          { key: 'mat_moi', title: 'VVS Moissanite', cat: 'Materials', desc: '2.65 refractive index moissanite throwing electric rainbow dispersion.' },
+          { key: 'mat_sil', title: '925 Silver', cat: 'Materials', desc: 'Solid 925 sterling silver finished in triple-layer mirror rhodium.' },
+          { key: 'mat_gld', title: '10K / 14K Gold', cat: 'Materials', desc: 'Genuine yellow, white, and rose gold cast heavy in Jaipur.' }
+        ];
+
+        const grid = document.querySelector('#gal-grid');
+        const filterBtns = [...document.querySelectorAll('#gal-filters .filter-btn')];
+        const lightbox = document.querySelector('#lightbox');
+        const lbImg = document.querySelector('#lb-img');
+        const lbCat = document.querySelector('#lb-cat');
+        const lbTitle = document.querySelector('#lb-title');
+        const lbDesc = document.querySelector('#lb-desc');
+        let currentItem = GALLERY_ITEMS[0];
+
+        function renderGallery(cat) {
+          const list = cat === 'All'
+            ? GALLERY_ITEMS
+            : GALLERY_ITEMS.filter(item => item.cat === cat);
+
+
+          grid.innerHTML = list.map(item => `
+            <div class="card" data-idx="${GALLERY_ITEMS.indexOf(item)}">
+              <img data-i="${item.key}" alt="${item.title}">
+              <div class="card-top">
+                <span class="card-cat">${item.cat}</span>
+              </div>
+              <div class="card-info">
+                <h4>${item.title}</h4>
+                <p>${item.desc}</p>
+              </div>
+              <i class="sh"></i>
+            </div>
+          `).join('');
+
+          window.hydrateImages(grid);
+          window.bindCardTilt(grid);
+        }
+
+        filterBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderGallery(btn.dataset.cat);
+          });
+        });
+
+        grid.addEventListener('click', e => {
+          const card = e.target.closest('.card');
+          if (!card) return;
+          currentItem = GALLERY_ITEMS[+card.dataset.idx];
+          if (!currentItem) return;
+          lbImg.src = window.I[currentItem.key];
+          lbImg.alt = currentItem.title;
+          lbCat.textContent = currentItem.cat.toUpperCase();
+          lbTitle.textContent = currentItem.title;
+          lbDesc.textContent = currentItem.desc;
+          lightbox.showModal();
+        });
+
+        document.querySelector('#lb-close').addEventListener('click', () => lightbox.close());
+        lightbox.addEventListener('click', e => {
+          const r = lightbox.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+            lightbox.close();
+          }
+        });
+        document.querySelector('#lb-enquire').addEventListener('click', e => {
+          lightbox.close();
+          window.openEnquiryModal(e, {
+            notes: `Inspired by lookbox shot: ${currentItem.title} (${currentItem.cat}).`
+          });
+        });
+
+        renderGallery('All');
+      })();
+    </script>
+  </body>
+</html>

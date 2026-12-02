@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>ICEDFLX — About the Jaipur Atelier</title>
+    <link rel="icon" type="image/png" href="Icedflx%20favicon.png">
+    <link rel="apple-touch-icon" href="Icedflx%20favicon.png">
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
@@ -237,81 +240,6 @@
         font: 400 clamp(12px, .95vw, 14px) / 1.55 var(--m);
       }
 
-      /* About Marquee & Timeline (100vh) */
-      #about-man {
-        border-top: 1px solid var(--line);
-        padding: calc(74px + 2vh) 0 4vh;
-      }
-
-      .mq-wrap {
-        overflow: hidden;
-        padding: 1vh 0;
-      }
-
-      .mq {
-        display: flex;
-        width: max-content;
-        white-space: nowrap;
-        animation: mq 32s linear infinite;
-        font: 400 clamp(44px, 7.2vw, 112px) / 1.02 var(--d);
-      }
-
-      .mq.rev {
-        animation-direction: reverse;
-        animation-duration: 38s;
-      }
-
-      .mq span {
-        padding-right: .45em;
-      }
-
-      @keyframes mq {
-        to { transform: translateX(-50%); }
-      }
-
-      .timeline {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        padding: 0 5vw;
-      }
-
-      .tl-item {
-        border-top: 1px solid var(--line);
-        padding-top: 18px;
-        transition: border-color .4s;
-      }
-
-      .tl-item:hover {
-        border-color: var(--rose);
-      }
-
-      .tl-yr {
-        font: 400 clamp(26px, 2.8vw, 44px) / 1 var(--d);
-        color: transparent;
-        -webkit-text-stroke: 1px rgba(214, 235, 255, .5);
-        margin-bottom: 8px;
-        transition: -webkit-text-stroke-color .4s;
-      }
-
-      .tl-item:hover .tl-yr {
-        -webkit-text-stroke-color: var(--rose);
-      }
-
-      .tl-item h4 {
-        font: 500 15px var(--m);
-        text-transform: uppercase;
-        letter-spacing: .1em;
-        color: var(--ice);
-        margin-bottom: 6px;
-      }
-
-      .tl-item p {
-        color: var(--smoke);
-        font-size: 13px;
-        line-height: 1.55;
-      }
-
       /* About Interactive Craft Stage (100vh) */
       #about-craft {
         border-top: 1px solid var(--line);
@@ -507,8 +435,8 @@
       <ul>
         <li><a href="about.html" class="active">About</a></li>
         <li><a href="products.html">Products</a></li>
-        <li><a href="index.html#k">Craft</a></li>
-        <li><a href="index.html#lb">Lookbook</a></li>
+        <li><a href="gallery.html">Lookbox</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
       <button type="button" class="btn open-modal-btn">Enquire</button>
     </nav>
@@ -519,7 +447,6 @@
         <img data-i="h4" alt="ICEDFLX Jaipur Atelier luxury jewellery">
       </div>
       <div class="hero-inner rv">
-        <div class="eyebrow">// JAIPUR GEM CITY · FACTORY DIRECT ATELIER</div>
         <h1>Born in Jaipur.<br>Worn on <span class="o">the street.</span></h1>
         <p>We bridge centuries-old Rajasthani stone-setting mastery with modern 3D CAD engineering—building heavy, diamond-dense hip-hop jewellery for artists, labels, and collectors worldwide.</p>
         <div class="hero-actions">
@@ -534,7 +461,6 @@
       <div class="story-grid">
         <div class="story-copy">
           <div>
-            <div class="eyebrow rv">// THE HERITAGE</div>
             <h2 class="rv">Heavy metal.<br>Zero <span class="o">compromise.</span></h2>
             <p class="rv" style="margin-top: 2vh;">Every ICEDFLX piece begins as a millimeter-accurate 3D CAD blueprint before a single gram of gold or silver is cast. Our master setters in Jaipur lock each baguette, emerald-cut, and round stone by hand under microscope—delivering factory-direct weight without retail markups.</p>
           </div>
@@ -569,7 +495,6 @@
     <!-- Section 3: Atelier Code (100vh) -->
     <section class="screen-sec" id="pillars">
       <div>
-        <div class="eyebrow rv">// HOW WE BUILD</div>
         <h2 class="rv">The atelier <span class="o">code.</span></h2>
       </div>
       <div class="pillars-grid rv">
@@ -623,44 +548,9 @@
       </div>
     </section>
 
-    <!-- Section 3b: Animated Marquee & Heritage Timeline (100vh) -->
-    <section class="screen-sec" id="about-man">
-      <div style="padding: 0 5vw;">
-        <div class="eyebrow rv">// EVOLUTION</div>
-      </div>
-      <div class="mq-wrap">
-        <div class="mq">
-          <span>Jaipur Born</span><span class="o">Street Certified</span>
-          <span>Jaipur Born</span><span class="o">Street Certified</span>
-        </div>
-        <div class="mq rev">
-          <span class="o">3D CAD Precision</span><span>Hand Locked Ice</span>
-          <span class="o">3D CAD Precision</span><span>Hand Locked Ice</span>
-        </div>
-      </div>
-      <div class="timeline rv">
-        <div class="tl-item">
-          <div class="tl-yr">2014</div>
-          <h4>Bench Origins</h4>
-          <p>Started as a family-run stone-setting bench in Johari Bazaar, Jaipur, mastering micro-pavé and baguette calibration.</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-yr">2019</div>
-          <h4>3D CAD Studio</h4>
-          <p>Integrated architectural 3D CAD modeling and 24-hour photoreal rendering for custom hip-hop pendants and grillz.</p>
-        </div>
-        <div class="tl-item">
-          <div class="tl-yr">2026</div>
-          <h4>Global Street Drops</h4>
-          <p>Supplying touring artists, record labels, and private collectors across NYC, LA, London, and Dubai factory-direct.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- Section 3c: Interactive Craft Stage (100vh) -->
     <section class="screen-sec" id="about-craft">
       <div>
-        <div class="eyebrow rv">// BENCH TO STREET</div>
         <h2 class="rv">Inside the <span class="o">workshop.</span></h2>
       </div>
       <div class="craft-accordion rv">
@@ -703,7 +593,6 @@
     <section class="screen-sec" id="about-global">
       <div class="global-grid">
         <div>
-          <div class="eyebrow rv">// WORLDWIDE DISPATCH</div>
           <h2 class="rv">Jaipur to <span class="o">every skyline.</span></h2>
           <p class="rv" style="color: var(--smoke); max-width: 460px; margin-top: 1.5vh;">Insured priority air courier straight from our Jaipur bench to studios, stages, and flagship drops worldwide.</p>
           <div class="city-list rv">
@@ -757,7 +646,6 @@
         <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
 
         <div id="modal-form-view">
-          <div class="modal-tag">// BESPOKE COMMISSIONS · JAIPUR ATELIER</div>
           <h2 id="modal-title" class="modal-title">Start a <span class="o">piece.</span></h2>
           <p class="modal-desc">Send us your sketch, logo or reference. We confirm stone choices and deliver custom 3D CAD renders for approval before metal is cast.</p>
 
@@ -838,10 +726,10 @@
       <img data-i="logo" alt="ICEDFLX">
       <span>Hip hop jewellery. Crafted in Jaipur.</span>
       <div>
-        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
         <a href="products.html">Products</a>
-        <a href="index.html#c">Collections</a>
-        <a href="#end">Custom</a>
+        <a href="gallery.html">Lookbox</a>
+        <a href="contact.html">Contact</a>
       </div>
     </footer>
 
