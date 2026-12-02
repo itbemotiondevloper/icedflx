@@ -163,6 +163,10 @@
         cursor: pointer;
       }
 
+      .gal-grid .card:after {
+        display: none;
+      }
+
       .card-top {
         position: absolute;
         top: 16px;
@@ -313,14 +317,6 @@
       <div class="gal-header">
         <div>
           <h2>The <span class="o">lookbox.</span></h2>
-        </div>
-        <div class="filter-bar" id="gal-filters">
-          <button type="button" class="filter-btn active" data-cat="All">All</button>
-          <button type="button" class="filter-btn" data-cat="Editorial">Editorial</button>
-          <button type="button" class="filter-btn" data-cat="Pendants & Chains">Pendants &amp; Chains</button>
-          <button type="button" class="filter-btn" data-cat="Watches">Watches</button>
-          <button type="button" class="filter-btn" data-cat="Rings & Grillz">Rings &amp; Grillz</button>
-          <button type="button" class="filter-btn" data-cat="Materials">Materials</button>
         </div>
       </div>
 
@@ -480,7 +476,6 @@
         ];
 
         const grid = document.querySelector('#gal-grid');
-        const filterBtns = [...document.querySelectorAll('#gal-filters .filter-btn')];
         const lightbox = document.querySelector('#lightbox');
         const lbImg = document.querySelector('#lb-img');
         const lbCat = document.querySelector('#lb-cat');
@@ -488,22 +483,10 @@
         const lbDesc = document.querySelector('#lb-desc');
         let currentItem = GALLERY_ITEMS[0];
 
-        function renderGallery(cat) {
-          const list = cat === 'All'
-            ? GALLERY_ITEMS
-            : GALLERY_ITEMS.filter(item => item.cat === cat);
-
-
-          grid.innerHTML = list.map(item => `
-            <div class="card" data-idx="${GALLERY_ITEMS.indexOf(item)}">
+        function renderGallery() {
+          grid.innerHTML = GALLERY_ITEMS.map((item, idx) => `
+            <div class="card" data-idx="${idx}">
               <img data-i="${item.key}" alt="${item.title}">
-              <div class="card-top">
-                <span class="card-cat">${item.cat}</span>
-              </div>
-              <div class="card-info">
-                <h4>${item.title}</h4>
-                <p>${item.desc}</p>
-              </div>
               <i class="sh"></i>
             </div>
           `).join('');
@@ -511,14 +494,6 @@
           window.hydrateImages(grid);
           window.bindCardTilt(grid);
         }
-
-        filterBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderGallery(btn.dataset.cat);
-          });
-        });
 
         grid.addEventListener('click', e => {
           const card = e.target.closest('.card');
@@ -547,7 +522,7 @@
           });
         });
 
-        renderGallery('All');
+        renderGallery();
       })();
     </script>
   </body>

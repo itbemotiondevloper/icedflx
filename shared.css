@@ -155,7 +155,7 @@ h1, h2, h3, h4 {
 }
 
 h2 {
-  font: 400 clamp(32px, 4.4vw, 68px) / .95 var(--d);
+  font: 400 clamp(28px, 3.8vw, 58px) / .95 var(--d);
   letter-spacing: .01em;
   text-transform: uppercase;
   background: linear-gradient(180deg, #fff 15%, #9fb4c6 55%, #eef5fb 85%);

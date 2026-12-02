@@ -12,6 +12,111 @@
     <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="shared.css">
     <style>
+      /* Contact Hero (100vh) - Asymmetric Split Editorial Showcase */
+      #contact-hero {
+        height: 100vh;
+        height: 100svh;
+        box-sizing: border-box;
+        padding: calc(74px + 2vh) 5vw 4vh;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 4vw;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .hero-left h1 {
+        font: 400 clamp(36px, 5vw, 74px) / .94 var(--d);
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #fff 15%, #9fb4c6 55%, #eef5fb 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 20px;
+      }
+
+      .hero-left p {
+        color: var(--smoke);
+        max-width: 480px;
+        font-size: clamp(14px, 1.1vw, 16px);
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        height: min(72vh, 580px);
+        align-items: stretch;
+      }
+
+      .hero-frame {
+        position: relative;
+        overflow: hidden;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: #0a0b10;
+      }
+
+      .hero-frame:first-child {
+        transform: translateY(-16px);
+      }
+
+      .hero-frame:last-child {
+        transform: translateY(16px);
+      }
+
+      .hero-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      .hero-frame:hover img {
+        transform: scale(1.07);
+      }
+
+      .hero-frame:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 55%, rgba(7, 7, 10, .75));
+        pointer-events: none;
+      }
+
+      @media (max-width: 820px) {
+        #contact-hero {
+          height: auto;
+          min-height: 100vh;
+          grid-template-columns: 1fr;
+          padding: 12vh 5vw 6vh;
+          gap: 5vh;
+        }
+        .hero-right {
+          height: 44vh;
+        }
+        .hero-frame:first-child,
+        .hero-frame:last-child {
+          transform: none;
+        }
+      }
+
       /* Single-Screen Contact Stage (100vh) */
       #contact-stage {
         height: 100vh;
@@ -24,6 +129,7 @@
         align-items: center;
         overflow: hidden;
         position: relative;
+        border-top: 1px solid var(--line);
       }
 
       .contact-left {
@@ -155,11 +261,32 @@
       <button type="button" class="btn open-modal-btn">Enquire</button>
     </nav>
 
+    <!-- Hero Section (100vh) -->
+    <header id="contact-hero">
+      <div class="hero-left rv">
+        <h1>Direct<br>to the<br><span class="o">bench.</span></h1>
+        <p>No middlemen, no retail markups. Connect directly with our Jaipur CAD engineers and master setters for 1-of-1 custom pieces, capsule drops, and private-label runs.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact-stage">Start a Brief</a>
+          <a class="btn btn-ghost" href="products.html">Explore Vault</a>
+        </div>
+      </div>
+
+      <div class="hero-right rv">
+        <div class="hero-frame">
+          <img data-i="cross" alt="Rose gold diamond cross pendant">
+        </div>
+        <div class="hero-frame">
+          <img data-i="wat4" alt="Baguette-set skeleton watch">
+        </div>
+      </div>
+    </header>
+
     <!-- Contact Stage (100vh) -->
     <main id="contact-stage">
       <div class="contact-left rv">
         <div>
-          <h1>Let's build <span class="o">your ice.</span></h1>
+          <h2>Let's build <span class="o">your ice.</span></h2>
           <p class="contact-sub">No public cart, no middlemen. Share your concept, dimensions, or logo—our Jaipur CAD engineers deliver photoreal 3D renders within 24 hours before a single gram is cast.</p>
         </div>
 

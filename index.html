@@ -129,7 +129,7 @@
       }
 
       h2 {
-        font: 400 clamp(32px, 4.4vw, 68px) / .95 var(--d);
+        font: 400 clamp(28px, 3.8vw, 58px) / .95 var(--d);
         letter-spacing: .01em;
         text-transform: uppercase;
         background: linear-gradient(180deg, #fff 15%, #9fb4c6 55%, #eef5fb 85%);
@@ -353,9 +353,6 @@
       }
 
       #c h2 {
-        font: 400 clamp(32px, 4.4vw, 68px) / .95 var(--d);
-        letter-spacing: .01em;
-        text-transform: uppercase;
         margin-bottom: 2vh;
         flex-shrink: 0;
       }
@@ -426,9 +423,16 @@
       .col b {
         position: absolute;
         z-index: 2;
-        left: 22px;
-        bottom: 20px;
-        font: 400 clamp(20px, 2.4vw, 34px) var(--d);
+        left: 14px;
+        right: 14px;
+        bottom: 18px;
+        font: 400 clamp(12px, 1.25vw, 20px) / 1.1 var(--d);
+        white-space: nowrap;
+        transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+      }
+
+      .col:hover b {
+        transform: translateX(4px);
       }
 
       /* drops */
@@ -571,7 +575,7 @@
         height: 100vh;
         height: 100svh;
         box-sizing: border-box;
-        padding: calc(64px + 1.5vh) 5vw 2.5vh;
+        padding: calc(68px + 1vh) 5vw 2vh;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -581,10 +585,10 @@
       }
 
       #k h2 {
-        font: 400 clamp(32px, 4.4vw, 68px) / .95 var(--d);
+        font: 400 clamp(28px, 3.8vw, 58px) / .95 var(--d);
         letter-spacing: .01em;
         text-transform: uppercase;
-        margin-bottom: 1.5vh;
+        margin-bottom: 1.2vh;
         flex-shrink: 0;
       }
 
@@ -598,7 +602,7 @@
 
       .row {
         display: grid;
-        grid-template-columns: .5fr 2fr 1.2fr;
+        grid-template-columns: .45fr 2fr 1.2fr;
         align-items: center;
         gap: 2.5vw;
         border-bottom: 1px solid var(--line);
@@ -612,7 +616,7 @@
       }
 
       .row:hover {
-        flex: 1.85;
+        flex: 1.7;
       }
 
       .row > *:not(img) {
@@ -621,7 +625,7 @@
       }
 
       .row i {
-        font: normal 400 clamp(28px, 3.6vw, 60px) / 1 var(--d);
+        font: normal 400 clamp(24px, 3vw, 48px) / 1 var(--d);
         color: transparent;
         -webkit-text-stroke: 1px rgba(214, 235, 255, .55);
         transition: -webkit-text-stroke-color .4s, transform .4s cubic-bezier(.2, .8, .2, 1);
@@ -633,7 +637,7 @@
       }
 
       .row h3 {
-        font: 400 clamp(24px, 3.2vw, 52px) / 1 var(--d);
+        font: 400 clamp(20px, 2.5vw, 40px) / 1 var(--d);
         text-transform: uppercase;
         transition: transform .4s cubic-bezier(.2, .8, .2, 1);
       }
@@ -645,7 +649,7 @@
       .row p {
         color: var(--smoke);
         max-width: 320px;
-        font-size: clamp(12px, 1.05vw, 15px);
+        font-size: clamp(12px, 1vw, 14px);
         line-height: 1.4;
         transition: color .4s;
       }
@@ -661,6 +665,7 @@
         height: 100%;
         width: 0;
         object-fit: cover;
+        object-position: center 25%;
         opacity: .88;
         transition: width .75s cubic-bezier(.2, .8, .2, 1), transform .75s cubic-bezier(.2, .8, .2, 1);
         -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%);
@@ -676,13 +681,13 @@
       .stats {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        margin-top: 1.8vh;
+        margin-top: 1.4vh;
         border: 1px solid var(--line);
         flex-shrink: 0;
       }
 
       .stats div {
-        padding: 1.6vh 2.5vw;
+        padding: 1.1vh 2.2vw;
         border-right: 1px solid var(--line);
       }
 
@@ -692,7 +697,7 @@
 
       .stats b {
         display: block;
-        font: 400 clamp(36px, 4.2vw, 68px) / 1 var(--d);
+        font: 400 clamp(28px, 3.4vw, 52px) / 1 var(--d);
         background: linear-gradient(180deg, #fff, #7f98ad);
         -webkit-background-clip: text;
         background-clip: text;
@@ -725,9 +730,6 @@
       }
 
       #m h2 {
-        font: 400 clamp(32px, 4.4vw, 68px) / .95 var(--d);
-        letter-spacing: .01em;
-        text-transform: uppercase;
         margin-bottom: 2vh;
         flex-shrink: 0;
       }
@@ -874,7 +876,7 @@
       }
 
       .mt-body h3 {
-        font: 400 clamp(22px, 2.4vw, 36px) / 1.05 var(--d);
+        font: 400 clamp(16px, 1.45vw, 24px) / 1.15 var(--d);
         text-transform: uppercase;
         color: var(--ice);
         margin-bottom: 8px;
