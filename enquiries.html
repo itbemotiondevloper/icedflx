@@ -643,7 +643,7 @@
     <!-- Navigation Header -->
     <nav>
       <a href="index.html">
-        <img data-i="logo" alt="ICEDFLX">
+        <img data-i="logo_nav" alt="ICEDFLX">
       </a>
       <ul>
         <li><a href="about.html">About</a></li>
@@ -658,7 +658,7 @@
     <header id="contact-hero">
       <div class="hero-left rv">
         <h1>Direct<br>to the<br><span class="o">bench.</span></h1>
-        <p>No middlemen, no retail markups. Connect directly with our Jaipur CAD engineers and master setters for 1-of-1 custom pieces, capsule drops, and private-label runs.</p>
+        <p>No middlemen, no retail markups. Connect directly with our CAD engineers and master setters for 1-of-1 custom pieces, capsule drops, and private-label runs.</p>
         <div class="hero-actions">
           <a class="btn" href="#contact-stage">Start a Brief</a>
           <a class="btn btn-ghost" href="products.html">Explore Vault</a>
@@ -677,7 +677,7 @@
       <div class="contact-left rv">
         <div>
           <h2>Let's build <span class="o">your ice.</span></h2>
-          <p class="contact-sub">No public cart, no middlemen. Share your concept, dimensions, or logo—our Jaipur CAD engineers deliver photoreal 3D renders within 24 hours before a single gram is cast.</p>
+          <p class="contact-sub">No public cart, no middlemen. Share your concept, dimensions, or logo—our CAD engineers deliver photoreal 3D renders within 24 hours before a single gram is cast.</p>
         </div>
 
         <div class="channels-grid">
@@ -690,8 +690,8 @@
             <strong>24–48 Hours</strong>
           </div>
           <div class="channel-box">
-            <small>Workshop</small>
-            <strong>Johari Bazaar, Jaipur</strong>
+            <small>Craftsmanship</small>
+            <strong>Hand-Set Micro-Pavé</strong>
           </div>
           <div class="channel-box">
             <small>Security</small>
@@ -711,57 +711,62 @@
           <form id="page-enquiry-form" class="modal-form">
             <div class="form-row">
               <div class="form-group">
-                <label for="c-name">Your Name *</label>
-                <input type="text" id="c-name" name="name" placeholder="e.g. Travis S." required autocomplete="name">
+                <label for="c-name">1. Full Name *</label>
+                <input type="text" id="c-name" name="name" placeholder="Your full name" required autocomplete="name">
               </div>
               <div class="form-group">
-                <label for="c-contact">Email / WhatsApp *</label>
-                <input type="text" id="c-contact" name="contact" placeholder="contact@domain.com or +1..." required autocomplete="email">
+                <label for="c-contact">2. Contact details *</label>
+                <input type="text" id="c-contact" name="contact" placeholder="Email, phone or WhatsApp" required autocomplete="email">
               </div>
             </div>
 
             <div class="form-group">
-              <label>Piece Type</label>
+              <label>3. You want your jewellery in</label>
               <div class="form-chips">
-                <label class="chip"><input type="radio" name="piece_type" value="Pendant / Cross" checked><span>Pendant</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Cuban / Chain"><span>Cuban Chain</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Baguette Watch"><span>Watch</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Iced Ring"><span>Ring</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Full Grillz"><span>Grillz</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Custom Bespoke"><span>Other</span></label>
+                <label class="chip"><input type="radio" name="order_type" value="Retail" checked><span>Retail</span></label>
+                <label class="chip"><input type="radio" name="order_type" value="Wholesale"><span>Wholesale</span></label>
               </div>
+            </div>
+
+            <div class="form-group">
+              <label for="c-notes">4. Describe the design you have in mind. *</label>
+              <textarea id="c-notes" name="notes" rows="2" placeholder="Describe your piece, style, dimensions, custom logos, or inspiration..." required></textarea>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="c-stone">Metal &amp; Stone</label>
-                <select id="c-stone" name="stone">
-                  <option value="VVS Moissanite / 925 Silver">VVS Moissanite · 925 Silver</option>
-                  <option value="VVS Moissanite / 10K Gold">VVS Moissanite · 10K Gold</option>
-                  <option value="VVS Moissanite / 14K Gold">VVS Moissanite · 14K Gold</option>
-                  <option value="Lab Diamond / 14K Gold" selected>Lab Diamond (VVS/D-F) · 14K Gold</option>
-                  <option value="Lab Diamond / 925 Silver">Lab Diamond · 925 Silver</option>
-                  <option value="Custom Mixed / Unsure">Custom Mixed / Recommend to me</option>
+                <label for="c-stone">5. Material &amp; diamond combination *</label>
+                <select id="c-stone" name="stone" required>
+                  <option value="Silver + Moissanite Diamonds">Silver + Moissanite Diamonds</option>
+                  <option value="Silver + Lab-Grown Diamonds">Silver + Lab-Grown Diamonds</option>
+                  <option value="Silver + Natural Diamonds">Silver + Natural Diamonds</option>
+                  <option value="Need Guidance / Suggestions">Need Guidance / Suggestions</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="c-budget">Budget / Deadline</label>
-                <input type="text" id="c-budget" name="budget" placeholder="e.g. $2.5K / 3 weeks">
+                <label for="c-budget">6. What’s your estimated budget? *</label>
+                <select id="c-budget" name="budget" required>
+                  <option value="Under $250">Under $250</option>
+                  <option value="$250–$500">$250–$500</option>
+                  <option value="$500–$1,000">$500–$1,000</option>
+                  <option value="$1,000–$2,500">$1,000–$2,500</option>
+                  <option value="$2,500–$5,000">$2,500–$5,000</option>
+                  <option value="$5,000+">$5,000+</option>
+                  <option value="Open to Suggestions">Open to Suggestions</option>
+                </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="c-notes">Design Notes &amp; Specs</label>
-              <textarea id="c-notes" name="notes" rows="2" placeholder="Dimensions, logos, stone layout, or reference notes..."></textarea>
+              <label>7. When do you need your jewellery, and where should we ship it? *</label>
+              <div class="form-row">
+                <input type="date" id="c-date" name="required_date" required aria-label="Required Date">
+                <input type="text" id="c-address" name="shipping_address" placeholder="Shipping address (City, Country)" required aria-label="Shipping Address">
+              </div>
             </div>
 
-            <label class="form-check">
-              <input type="checkbox" name="nda" checked>
-              <span>Keep this commission confidential under NDA</span>
-            </label>
-
             <button type="submit" class="btn btn-submit">
-              <span>Submit Brief &amp; Request CAD</span>
+              <span>Submit Enquiry</span>
             </button>
           </form>
         </div>
@@ -769,7 +774,7 @@
         <div id="page-success-view" class="modal-success" style="display: none;">
           <div class="success-icon">✦</div>
           <h3>Brief <span class="o">Locked In.</span></h3>
-          <p>Your commission brief has been routed directly to our Jaipur CAD atelier. A master setter will review your specifications and follow up within 24 hours.</p>
+          <p>Your commission brief has been routed directly to our design studio. Our team will review your specifications and follow up within 24 hours.</p>
           <div class="success-tags">
             <span>NDA Protected</span>
             <span>CAD Lead Time ~24h</span>
@@ -821,7 +826,7 @@
             <div class="sol-top"><span>TIER 03</span><span>WHOLESALE</span></div>
             <div class="sol-num">03</div>
             <h3>Private Label</h3>
-            <p>Full-scale factory-direct manufacturing from Jaipur for jewellery brands and high-volume retailers.</p>
+            <p>Full-scale factory-direct manufacturing for jewellery brands and high-volume retailers.</p>
             <ul class="sol-list">
               <li>Tiered factory-direct pricing</li>
               <li>925 silver, 10K &amp; 14K solid gold</li>
@@ -944,7 +949,7 @@
               <i class="faq-cross"></i>
             </summary>
             <div class="faq-ans">
-              <p>Yes. Made in Jaipur, shipped to clients around the world.</p>
+              <p>Yes. Every piece is crafted to order and shipped to clients around the world.</p>
             </div>
           </details>
 
@@ -1058,7 +1063,7 @@
         <div id="modal-success-view" class="modal-success" style="display: none;">
           <div class="success-icon">✦</div>
           <h3>Brief <span class="o">Locked In.</span></h3>
-          <p>Your commission brief has been routed directly to our Jaipur CAD atelier. A master setter will review your specifications and follow up within 24 hours.</p>
+          <p>Your commission brief has been routed directly to our design studio. Our team will review your specifications and follow up within 24 hours.</p>
           <div class="success-tags">
             <span>NDA Protected</span>
             <span>CAD Lead Time ~24h</span>
@@ -1071,8 +1076,8 @@
 
     <!-- Footer -->
     <footer>
-      <img data-i="logo" alt="ICEDFLX">
-      <span>Hip hop jewellery. Crafted in Jaipur.</span>
+      <img data-i="logo_nav" alt="ICEDFLX">
+      <span>Your style. Your rules. Your flex.</span>
       <div>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
