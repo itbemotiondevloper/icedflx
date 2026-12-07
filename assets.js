@@ -26,11 +26,11 @@ window.I = {
 window.PRODUCTS = [
   {
     "id": "iced-cross",
-    "name": "Iced Cross",
+    "name": "Pendants",
     "category": "Pendants",
     "badge": "SIGNATURE",
     "tagline": "A symbol with serious attitude.",
-    "description": "A timeless cross, reimagined with an iced-out finish. Designed to make a statement, this piece brings together bold styling and a striking shine. Wear it solo or pair it with your favourite chain.",
+    "description": "Statement pendants crafted to turn heads\u2014from iced-out crosses to custom logos and medallions. Every pendant is 100% customised to your exact size, metal, stone choice, and personal vision.",
     "img": "cross",
     "gallery": [
       "cross",
@@ -47,11 +47,11 @@ window.PRODUCTS = [
   },
   {
     "id": "skeleton-watch",
-    "name": "Skeleton Watch",
-    "category": "Watches",
+    "name": "Watch",
+    "category": "Watch",
     "badge": "BUSSDOWN",
     "tagline": "Time looks better with an edge.",
-    "description": "A bold timepiece that puts its mechanics on display. The skeleton-inspired design brings an industrial aesthetic to luxury street style, making it more than just a watch. It\u2019s a statement on your wrist.",
+    "description": "Bold street-luxury watches with skeleton dials and baguette-set bezels. Every timepiece is customised to your exact wrist size, metal finish, and stone preference.",
     "img": "wat4",
     "gallery": [
       "wat4",
@@ -68,11 +68,11 @@ window.PRODUCTS = [
   },
   {
     "id": "full-set-grillz",
-    "name": "Full Set Grillz",
-    "category": "Grillz",
+    "name": "Grills",
+    "category": "Grills",
     "badge": "CUSTOM FIT",
     "tagline": "Your smile. Your signature.",
-    "description": "Take your style beyond the ordinary with custom grillz. Designed to complement your look, our full sets bring bold hip-hop energy to your smile. Because sometimes, the best accessory is the one you wear with confidence.",
+    "description": "Custom-fitted top and bottom grillz built for bold hip-hop energy. Every set is individually sculpted and customised to your exact dental mold, metal, and diamond layout.",
     "img": "grill",
     "gallery": [
       "grill",
@@ -89,11 +89,11 @@ window.PRODUCTS = [
   },
   {
     "id": "bolt-ring",
-    "name": "Bolt Rings",
-    "category": "Rings",
+    "name": "Ring",
+    "category": "Ring",
     "badge": "ELECTRIC EDGE",
     "tagline": "Small detail. Big impact.",
-    "description": "Inspired by the unmistakable shape of a lightning bolt, these rings bring an electric edge to your jewellery collection. Bold, distinctive and made for those who don\u2019t play it safe with their style.",
+    "description": "Architectural statement rings\u2014from sharp lightning bolts to heavy iced signets. Every ring is customised to your exact finger size, metal, stone cut, and detailing.",
     "img": "ring4",
     "gallery": [
       "ring4",
@@ -110,11 +110,11 @@ window.PRODUCTS = [
   },
   {
     "id": "onyx-link",
-    "name": "Onyx Link",
-    "category": "Chains",
+    "name": "Bracelets",
+    "category": "Bracelets",
     "badge": "ARCHIVE",
     "tagline": "Dark details. Iced-out attitude.",
-    "description": "A striking combination of bold links and the deep, distinctive appeal of onyx. This design brings a darker edge to statement jewellery, making it an effortless addition to any standout look.",
+    "description": "Heavy iced-out bracelets and onyx-inlaid links made for everyday flex. Every bracelet is customised to your exact wrist length, link width, metal, and stone setting.",
     "img": "cuff",
     "gallery": [
       "cuff",
@@ -131,11 +131,11 @@ window.PRODUCTS = [
   },
   {
     "id": "green-signet-lightning-chain",
-    "name": "Green Signet Lightning Chain",
+    "name": "Chains",
     "category": "Chains",
     "badge": "SIGNATURE",
     "tagline": "A different kind of energy.",
-    "description": "Bringing together the classic appeal of a signet-inspired design, striking green accents and lightning-inspired detailing, this piece is made for those who like their jewellery with a little more personality.",
+    "description": "Signature Cuban links, lightning chains, and custom pieces engineered to drape cleanly. Every chain is customised to your exact length, thickness, clasp, metal, and stone preference.",
     "img": "neck",
     "gallery": [
       "neck",
@@ -148,48 +148,6 @@ window.PRODUCTS = [
       "Lengths": "18\" / 20\" / 22\" Custom",
       "Clasp": "Safety Tongue Box",
       "Finish": "Hand-Set Mirror Polish"
-    }
-  },
-  {
-    "id": "baguette-watch",
-    "name": "Baguette Bezel Watch",
-    "category": "Watches",
-    "badge": "LIMITED DROP",
-    "tagline": "Precision meets pure flex.",
-    "description": "Featuring a bold baguette-inspired bezel, this watch brings a refined edge to street-style luxury. A statement timepiece designed to stand out, whether you\u2019re dressing up or keeping things casual.",
-    "img": "watch",
-    "gallery": [
-      "watch",
-      "wat4",
-      "h4",
-      "h2"
-    ],
-    "specs": {
-      "Setting": "Tapered Baguette + Pav\u00e9",
-      "Case Size": "41mm",
-      "Water Seal": "3 ATM Tested",
-      "Finish": "Triple Mirror Polish"
-    }
-  },
-  {
-    "id": "cuban-fist-rings",
-    "name": "Cuban Ring Stack",
-    "category": "Rings",
-    "badge": "STREET ICON",
-    "tagline": "More layers. More attitude.",
-    "description": "Why settle for one when you can stack your style? Inspired by the iconic Cuban link aesthetic, this ring stack brings bold detailing and a layered look to your everyday flex.",
-    "img": "knuck",
-    "gallery": [
-      "knuck",
-      "h3",
-      "signet",
-      "ring4"
-    ],
-    "specs": {
-      "Setting": "4-Prong & Pav\u00e9 Link",
-      "Sizing": "US 6 \u2013 13 Custom",
-      "Finish": "Rhodium / Rose",
-      "CAD Lead": "24\u201348 Hours"
     }
   }
 ];

@@ -263,10 +263,11 @@
           <div class="filter-bar" id="filter-bar">
             <button type="button" class="filter-btn active" data-cat="All">All</button>
             <button type="button" class="filter-btn" data-cat="Pendants">Pendants</button>
+            <button type="button" class="filter-btn" data-cat="Watch">Watch</button>
+            <button type="button" class="filter-btn" data-cat="Grills">Grills</button>
+            <button type="button" class="filter-btn" data-cat="Ring">Ring</button>
+            <button type="button" class="filter-btn" data-cat="Bracelets">Bracelets</button>
             <button type="button" class="filter-btn" data-cat="Chains">Chains</button>
-            <button type="button" class="filter-btn" data-cat="Watches">Watches</button>
-            <button type="button" class="filter-btn" data-cat="Rings">Rings</button>
-            <button type="button" class="filter-btn" data-cat="Grillz">Grillz</button>
           </div>
         </div>
       </div>
@@ -289,87 +290,6 @@
       <button type="button" class="btn open-modal-btn">Start a piece</button>
     </section>
 
-    <!-- Bespoke Commission / Enquiry Modal Dialog -->
-    <dialog id="enquiry-modal" class="modal" aria-labelledby="modal-title">
-      <div class="modal-box">
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
-
-        <div id="modal-form-view">
-          <h2 id="modal-title" class="modal-title">Start a <span class="o">piece.</span></h2>
-          <p class="modal-desc">Send us your sketch, logo or reference. We confirm stone choices and deliver custom 3D CAD renders for approval before metal is cast.</p>
-
-          <form id="enquiry-form" class="modal-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="client-name">Your Name *</label>
-                <input type="text" id="client-name" name="name" placeholder="e.g. Travis S." required autocomplete="name">
-              </div>
-              <div class="form-group">
-                <label for="client-contact">Email / WhatsApp *</label>
-                <input type="text" id="client-contact" name="contact" placeholder="contact@domain.com or +1..." required autocomplete="email">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Piece Type</label>
-              <div class="form-chips">
-                <label class="chip"><input type="radio" name="piece_type" value="Pendant / Cross" checked><span>Pendant</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Cuban / Chain"><span>Cuban Chain</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Baguette Watch"><span>Watch</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Iced Ring"><span>Ring</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Full Grillz"><span>Grillz</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Custom Bespoke"><span>Other</span></label>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="stone-pref">Metal &amp; Stone</label>
-                <select id="stone-pref" name="stone">
-                  <option value="VVS Moissanite / 925 Silver">VVS Moissanite · 925 Silver</option>
-                  <option value="VVS Moissanite / 10K Gold">VVS Moissanite · 10K Gold</option>
-                  <option value="VVS Moissanite / 14K Gold">VVS Moissanite · 14K Gold</option>
-                  <option value="Lab Diamond / 14K Gold" selected>Lab Diamond (VVS/D-F) · 14K Gold</option>
-                  <option value="Lab Diamond / 925 Silver">Lab Diamond · 925 Silver</option>
-                  <option value="Custom Mixed / Unsure">Custom Mixed / Recommend to me</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="budget-timeline">Budget / Deadline</label>
-                <input type="text" id="budget-timeline" name="budget" placeholder="e.g. $2.5K / Needed in 3 weeks">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="piece-notes">Design Notes &amp; Specs</label>
-              <textarea id="piece-notes" name="notes" rows="3" placeholder="Tell us about the piece: size in mm/inches, custom logos, fonts, stone layout, or link to reference image..."></textarea>
-            </div>
-
-            <label class="form-check">
-              <input type="checkbox" name="nda" checked>
-              <span>Keep this commission confidential under NDA (unreleased / private drop)</span>
-            </label>
-
-            <button type="submit" class="btn btn-submit">
-              <span>Submit Brief &amp; Request CAD</span>
-            </button>
-          </form>
-        </div>
-
-        <div id="modal-success-view" class="modal-success" style="display: none;">
-          <div class="success-icon">✦</div>
-          <h3>Brief <span class="o">Locked In.</span></h3>
-          <p>Your commission brief has been routed directly to our design studio. Our team will review your specifications and follow up within 24 hours.</p>
-          <div class="success-tags">
-            <span>NDA Protected</span>
-            <span>CAD Lead Time ~24h</span>
-            <span>Worldwide Shipping</span>
-          </div>
-          <button type="button" class="btn" id="modal-done-btn">Back to Vault</button>
-        </div>
-      </div>
-    </dialog>
-
     <!-- Footer -->
     <footer>
       <img data-i="logo_nav" alt="ICEDFLX">
@@ -380,10 +300,19 @@
       </div>
     </footer>
 
-    <script src="assets.js"></script>
+    <script src="assets.js?v=2"></script>
     <script src="shared.js"></script>
     <script>
       (function () {
+        const CATALOG_ITEMS = [
+          { id: 'iced-cross', name: 'Pendants', category: 'Pendants', badge: 'SIGNATURE', tagline: 'A symbol with serious attitude.', img: 'cross' },
+          { id: 'skeleton-watch', name: 'Watch', category: 'Watch', badge: 'BUSSDOWN', tagline: 'Time looks better with an edge.', img: 'wat4' },
+          { id: 'full-set-grillz', name: 'Grills', category: 'Grills', badge: 'CUSTOM FIT', tagline: 'Your smile. Your signature.', img: 'grill' },
+          { id: 'bolt-ring', name: 'Ring', category: 'Ring', badge: 'ELECTRIC EDGE', tagline: 'Small detail. Big impact.', img: 'ring4' },
+          { id: 'onyx-link', name: 'Bracelets', category: 'Bracelets', badge: 'ARCHIVE', tagline: 'Dark details. Iced-out attitude.', img: 'cuff' },
+          { id: 'green-signet-lightning-chain', name: 'Chains', category: 'Chains', badge: 'SIGNATURE', tagline: 'A different kind of energy.', img: 'neck' }
+        ];
+
         const grid = document.querySelector('#vault-grid');
         const filterBtns = [...document.querySelectorAll('.filter-btn')];
         const params = new URLSearchParams(location.search);
@@ -391,19 +320,14 @@
 
         function renderProducts(cat) {
           const list = cat === 'All'
-            ? window.PRODUCTS
-            : window.PRODUCTS.filter(p => p.category.toLowerCase() === cat.toLowerCase());
+            ? CATALOG_ITEMS
+            : CATALOG_ITEMS.filter(p => p.category.toLowerCase() === cat.toLowerCase() || p.category.toLowerCase().startsWith(cat.toLowerCase().slice(0, 4)));
 
           grid.innerHTML = list.map(p => `
             <a class="card" href="product.html?id=${p.id}">
               <img data-i="${p.img}" alt="${p.name}">
-              <div class="card-top">
-                <span class="card-cat">${p.category}</span>
-                <span class="card-badge">${p.badge}</span>
-              </div>
               <div class="card-info">
                 <h4>${p.name}</h4>
-                <p>${p.tagline}</p>
               </div>
               <i class="sh"></i>
             </a>

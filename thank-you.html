@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ICEDFLX — Brief Locked In</title>
+    <link rel="icon" type="image/png" href="Icedflx%20favicon.png">
+    <link rel="apple-touch-icon" href="Icedflx%20favicon.png">
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+      #ty-stage {
+        height: 100vh;
+        height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc(74px + 2vh) 5vw 4vh;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ty-card {
+        width: min(92vw, 560px);
+        background: linear-gradient(165deg, #131620 0%, #08090d 100%);
+        border: 1px solid rgba(214, 235, 255, .22);
+        box-shadow: 0 30px 80px -10px rgba(0, 0, 0, .9), 0 0 50px rgba(232, 178, 150, .14);
+        border-radius: 10px;
+        padding: clamp(28px, 4.5vh, 48px) clamp(24px, 4vw, 42px);
+        text-align: center;
+        position: relative;
+        animation: cardIn .55s cubic-bezier(.2, .8, .2, 1) both;
+      }
+
+      @keyframes cardIn {
+        from { opacity: 0; transform: translateY(24px) scale(.96); }
+        to { opacity: 1; transform: none; }
+      }
+
+      .ty-check {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        border: 2px solid var(--rose);
+        background: rgba(232, 178, 150, .12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 34px rgba(232, 178, 150, .35);
+      }
+
+      .ty-check svg {
+        width: 34px;
+        height: 34px;
+        stroke: var(--rose);
+        stroke-width: 2.6;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 48;
+        stroke-dashoffset: 48;
+        animation: drawCheck .65s .2s cubic-bezier(.2, .8, .2, 1) forwards;
+      }
+
+      @keyframes drawCheck {
+        to { stroke-dashoffset: 0; }
+      }
+
+      .ty-card h1 {
+        font: 400 clamp(26px, 3.2vw, 42px) / 1 var(--d);
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #fff 15%, #9fb4c6 55%, #eef5fb 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 14px;
+      }
+
+      .ty-card p {
+        color: var(--smoke);
+        font-size: 14px;
+        line-height: 1.65;
+        margin-bottom: 24px;
+      }
+
+      .ty-tags {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+
+      .ty-tags span {
+        font: 500 10px var(--m);
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        color: var(--ice);
+      }
+
+      .ty-timer {
+        font: 500 12px var(--m);
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 10px;
+      }
+
+      .ty-bar {
+        width: 100%;
+        height: 3px;
+        background: rgba(214, 235, 255, .12);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+
+      .ty-bar u {
+        display: block;
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, var(--ice), var(--rose));
+        transform-origin: left;
+        animation: shrinkBar 7s linear forwards;
+      }
+
+      @keyframes shrinkBar {
+        from { transform: scaleX(1); }
+        to { transform: scaleX(0); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cur" id="cur"></div>
+
+    <!-- Navigation Header -->
+    <nav>
+      <a href="index.html">
+        <img data-i="logo_nav" alt="ICEDFLX">
+      </a>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="gallery.html">Lookbox</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="btn" href="enquiries.html">Enquire</a>
+    </nav>
+
+    <main id="ty-stage">
+      <div class="ty-card">
+        <div class="ty-check">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+        </div>
+        <h1>Brief <span class="o">Locked In.</span></h1>
+        <p>Thank you for your enquiry. Our design studio has received your specifications and will reach out via WhatsApp or Instagram within 24 hours.</p>
+        <div class="ty-tags">
+          <span>NDA Protected</span>
+          <span>24h CAD Turnaround</span>
+          <span>Worldwide Shipping</span>
+        </div>
+        <div class="ty-timer" id="ty-timer">Redirecting to home in 7s...</div>
+        <div class="ty-bar"><u></u></div>
+        <a class="btn" href="index.html">Return Home Now</a>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <img data-i="logo_nav" alt="ICEDFLX">
+      <span>Your style. Your rules. Your flex.</span>
+      <div>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </footer>
+
+    <script src="assets.js"></script>
+    <script src="shared.js"></script>
+    <script>
+      (function () {
+        let secs = 7;
+        const timerEl = document.querySelector('#ty-timer');
+        const iv = setInterval(() => {
+          secs -= 1;
+          if (secs <= 0) {
+            clearInterval(iv);
+            window.location.href = 'index.html';
+          } else {
+            timerEl.textContent = `Redirecting to home in ${secs}s...`;
+          }
+        }, 1000);
+      })();
+    </script>
+  </body>
+</html>

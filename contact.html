@@ -313,8 +313,8 @@
                 <input type="text" id="c-name" name="name" placeholder="e.g. Travis S." required autocomplete="name">
               </div>
               <div class="form-group">
-                <label for="c-contact">Email / WhatsApp *</label>
-                <input type="text" id="c-contact" name="contact" placeholder="contact@domain.com or +1..." required autocomplete="email">
+                <label for="c-contact">WhatsApp / Instagram ID *</label>
+                <input type="text" id="c-contact" name="contact" placeholder="+1... or @yourhandle" required autocomplete="email">
               </div>
             </div>
 
@@ -378,87 +378,6 @@
       </div>
     </main>
 
-    <!-- Bespoke Commission / Enquiry Modal Dialog -->
-    <dialog id="enquiry-modal" class="modal" aria-labelledby="modal-title">
-      <div class="modal-box">
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
-
-        <div id="modal-form-view">
-          <h2 id="modal-title" class="modal-title">Start a <span class="o">piece.</span></h2>
-          <p class="modal-desc">Send us your sketch, logo or reference. We confirm stone choices and deliver custom 3D CAD renders for approval before metal is cast.</p>
-
-          <form id="enquiry-form" class="modal-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="client-name">Your Name *</label>
-                <input type="text" id="client-name" name="name" placeholder="e.g. Travis S." required autocomplete="name">
-              </div>
-              <div class="form-group">
-                <label for="client-contact">Email / WhatsApp *</label>
-                <input type="text" id="client-contact" name="contact" placeholder="contact@domain.com or +1..." required autocomplete="email">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Piece Type</label>
-              <div class="form-chips">
-                <label class="chip"><input type="radio" name="piece_type" value="Pendant / Cross" checked><span>Pendant</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Cuban / Chain"><span>Cuban Chain</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Baguette Watch"><span>Watch</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Iced Ring"><span>Ring</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Full Grillz"><span>Grillz</span></label>
-                <label class="chip"><input type="radio" name="piece_type" value="Custom Bespoke"><span>Other</span></label>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="stone-pref">Metal &amp; Stone</label>
-                <select id="stone-pref" name="stone">
-                  <option value="VVS Moissanite / 925 Silver">VVS Moissanite · 925 Silver</option>
-                  <option value="VVS Moissanite / 10K Gold">VVS Moissanite · 10K Gold</option>
-                  <option value="VVS Moissanite / 14K Gold">VVS Moissanite · 14K Gold</option>
-                  <option value="Lab Diamond / 14K Gold" selected>Lab Diamond (VVS/D-F) · 14K Gold</option>
-                  <option value="Lab Diamond / 925 Silver">Lab Diamond · 925 Silver</option>
-                  <option value="Custom Mixed / Unsure">Custom Mixed / Recommend to me</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="budget-timeline">Budget / Deadline</label>
-                <input type="text" id="budget-timeline" name="budget" placeholder="e.g. $2.5K / Needed in 3 weeks">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="piece-notes">Design Notes &amp; Specs</label>
-              <textarea id="piece-notes" name="notes" rows="3" placeholder="Tell us about the piece: size in mm/inches, custom logos, fonts, stone layout, or link to reference image..."></textarea>
-            </div>
-
-            <label class="form-check">
-              <input type="checkbox" name="nda" checked>
-              <span>Keep this commission confidential under NDA (unreleased / private drop)</span>
-            </label>
-
-            <button type="submit" class="btn btn-submit">
-              <span>Submit Brief &amp; Request CAD</span>
-            </button>
-          </form>
-        </div>
-
-        <div id="modal-success-view" class="modal-success" style="display: none;">
-          <div class="success-icon">✦</div>
-          <h3>Brief <span class="o">Locked In.</span></h3>
-          <p>Your commission brief has been routed directly to our design studio. Our team will review your specifications and follow up within 24 hours.</p>
-          <div class="success-tags">
-            <span>NDA Protected</span>
-            <span>CAD Lead Time ~24h</span>
-            <span>Worldwide Shipping</span>
-          </div>
-          <button type="button" class="btn" id="modal-done-btn">Done</button>
-        </div>
-      </div>
-    </dialog>
-
     <!-- Footer -->
     <footer>
       <img data-i="logo_nav" alt="ICEDFLX">
@@ -481,9 +400,7 @@
         if (form) {
           form.addEventListener('submit', e => {
             e.preventDefault();
-            formView.style.display = 'none';
-            successView.style.display = 'block';
-            form.reset();
+            window.location.href = 'thank-you.html';
           });
         }
         if (resetBtn) {

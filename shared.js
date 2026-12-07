@@ -91,90 +91,13 @@
     chainEl.innerHTML = chainMarkup;
   }
 
-  // 6. Enquiry & Bespoke Commission Modal Handler
-  const modal = $('#enquiry-modal');
-  const modalClose = $('#modal-close');
-  const modalDone = $('#modal-done-btn');
-  const enquiryForm = $('#enquiry-form');
-  const formView = $('#modal-form-view');
-  const successView = $('#modal-success-view');
-
-  window.openEnquiryModal = function (e, opts = {}) {
+  // 6. Redirect all enquiry triggers to enquiries.html
+  window.openEnquiryModal = function (e) {
     if (e) e.preventDefault();
-    if (!modal) return;
-    if (formView && successView) {
-      formView.style.display = 'block';
-      successView.style.display = 'none';
-    }
-
-    // Optional pre-fill from product detail or button attributes
-    const trigger = e && e.currentTarget ? e.currentTarget : null;
-    const piecePref = opts.piece || (trigger && trigger.dataset.piece) || '';
-    const stonePref = opts.stone || (trigger && trigger.dataset.stone) || '';
-    const notesPref = opts.notes || (trigger && trigger.dataset.notes) || '';
-
-    if (piecePref && enquiryForm) {
-      const radios = enquiryForm.querySelectorAll('input[name="piece_type"]');
-      radios.forEach(r => {
-        if (r.value.toLowerCase().includes(piecePref.toLowerCase()) || piecePref.toLowerCase().includes(r.value.toLowerCase())) {
-          r.checked = true;
-        }
-      });
-    }
-    if (stonePref && $('#stone-pref')) {
-      const sel = $('#stone-pref');
-      for (const opt of sel.options) {
-        if (opt.value.toLowerCase().includes(stonePref.toLowerCase())) {
-          opt.selected = true;
-          break;
-        }
-      }
-    }
-    if (notesPref && $('#piece-notes')) {
-      $('#piece-notes').value = notesPref;
-    }
-
-    modal.showModal();
-    document.body.style.overflow = 'hidden';
+    window.location.href = 'enquiries.html';
   };
-
-  function closeEnquiryModal() {
-    if (!modal) return;
-    modal.close();
-    document.body.style.overflow = '';
-  }
 
   $$('a[href="#end"], a[href^="mailto:"], .open-modal-btn').forEach(btn => {
     btn.addEventListener('click', window.openEnquiryModal);
   });
-
-  if (modalClose) modalClose.addEventListener('click', closeEnquiryModal);
-  if (modalDone) modalDone.addEventListener('click', closeEnquiryModal);
-
-  if (modal) {
-    modal.addEventListener('click', event => {
-      const rect = modal.getBoundingClientRect();
-      const isInDialog =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-      if (!isInDialog) closeEnquiryModal();
-    });
-
-    modal.addEventListener('cancel', () => {
-      document.body.style.overflow = '';
-    });
-  }
-
-  if (enquiryForm) {
-    enquiryForm.addEventListener('submit', event => {
-      event.preventDefault();
-      if (formView && successView) {
-        formView.style.display = 'none';
-        successView.style.display = 'block';
-      }
-      enquiryForm.reset();
-    });
-  }
 })();
