@@ -6,6 +6,9 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  updatePassword,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
   User,
 } from "firebase/auth";
 import {
@@ -34,7 +37,7 @@ import {
 } from "@/lib/firebase";
 import { IMAGES, Product } from "@/data/assets";
 
-type Tab = "overview" | "products" | "gallery" | "enquiries" | "contacts";
+type Tab = "overview" | "products" | "gallery" | "enquiries" | "contacts" | "settings";
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
@@ -123,6 +126,12 @@ export default function AdminPage() {
   const [enqTypeFilter, setEnqTypeFilter] = useState("All");
   const [contactSearch, setContactSearch] = useState("");
   const [contactStatusFilter, setContactStatusFilter] = useState("All");
+
+  // Password change states
+  const [currentPass, setCurrentPass] = useState("");
+  const [newPass, setNewPass] = useState("");
+  const [confirmPass, setConfirmPass] = useState("");
+  const [passLoading, setPassLoading] = useState(false);
 
   useEffect(() => {
     const onPopState = () => {
@@ -329,6 +338,7 @@ export default function AdminPage() {
     { id: "gallery", label: "Lookbox Gallery", count: gallery.length },
     { id: "enquiries", label: "Enquiries", count: enquiries.length },
     { id: "contacts", label: "Contacts", count: contacts.length },
+    { id: "settings", label: "Settings" },
   ];
 
   return (
@@ -950,6 +960,130 @@ export default function AdminPage() {
                 <p style={{ fontSize: "14px", color: "#f5f5f7", lineHeight: 1.6, margin: 0 }}>{c.message}</p>
               </div>
             ))}
+          </div>
+        )}
+        {/* SETTINGS */}
+        {tab === "settings" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: "24px", maxWidth: "820px" }}>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (!user || !user.email) return;
+                if (newPass !== confirmPass) {
+                  flash("New passwords do not match.");
+                  return;
+                }
+                if (newPass.length < 6) {
+                  flash("New password must be at least 6 characters.");
+                  return;
+                }
+                setPassLoading(true);
+                try {
+                  const cred = EmailAuthProvider.credential(user.email, currentPass);
+                  await reauthenticateWithCredential(user, cred);
+                  await updatePassword(user, newPass);
+                  setCurrentPass("");
+                  setNewPass("");
+                  setConfirmPass("");
+                  flash("Admin password updated successfully.");
+                } catch (err: unknown) {
+                  flash(err instanceof Error ? err.message : "Failed to update password.");
+                } finally {
+                  setPassLoading(false);
+                }
+              }}
+              style={{ ...cardStyle, maxWidth: "460px" }}
+            >
+              <h2 style={{ fontSize: "18px", color: "#c98b5b", marginBottom: "18px" }}>
+                Change Admin Password
+              </h2>
+              <div style={{ marginBottom: "14px" }}>
+                <label style={labelStyle} htmlFor="cur-pass">Current Password</label>
+                <input
+                  id="cur-pass"
+                  style={inputStyle}
+                  type="password"
+                  value={currentPass}
+                  onChange={(e) => setCurrentPass(e.target.value)}
+                  required
+                />
+              </div>
+              <div style={{ marginBottom: "14px" }}>
+                <label style={labelStyle} htmlFor="new-pass">New Password</label>
+                <input
+                  id="new-pass"
+                  style={inputStyle}
+                  type="password"
+                  value={newPass}
+                  onChange={(e) => setNewPass(e.target.value)}
+                  required
+                />
+              </div>
+              <div style={{ marginBottom: "20px" }}>
+                <label style={labelStyle} htmlFor="conf-pass">Confirm New Password</label>
+                <input
+                  id="conf-pass"
+                  style={inputStyle}
+                  type="password"
+                  value={confirmPass}
+                  onChange={(e) => setConfirmPass(e.target.value)}
+                  required
+                />
+              </div>
+              <button type="submit" style={primaryBtnStyle} disabled={passLoading}>
+                {passLoading ? "Updating..." : "Update Password"}
+              </button>
+            </form>
+
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                await savePageContent(pageContent);
+                flash("Privacy Policy & Terms of Service saved.");
+              }}
+              style={cardStyle}
+            >
+              <h2 style={{ fontSize: "18px", color: "#c98b5b", marginBottom: "18px" }}>
+                Privacy Policy &amp; Terms of Service
+              </h2>
+              <div style={{ marginBottom: "14px" }}>
+                <label style={labelStyle}>Privacy — Last Updated</label>
+                <input
+                  style={inputStyle}
+                  type="text"
+                  value={pageContent.privacyLastUpdated || ""}
+                  onChange={(e) => setPageContent({ ...pageContent, privacyLastUpdated: e.target.value })}
+                />
+              </div>
+              <div style={{ marginBottom: "20px" }}>
+                <label style={labelStyle}>Privacy Policy Content</label>
+                <textarea
+                  style={{ ...inputStyle, minHeight: "180px", lineHeight: 1.6 }}
+                  value={pageContent.privacyBody || ""}
+                  onChange={(e) => setPageContent({ ...pageContent, privacyBody: e.target.value })}
+                />
+              </div>
+              <div style={{ marginBottom: "14px" }}>
+                <label style={labelStyle}>Terms — Last Updated</label>
+                <input
+                  style={inputStyle}
+                  type="text"
+                  value={pageContent.termsLastUpdated || ""}
+                  onChange={(e) => setPageContent({ ...pageContent, termsLastUpdated: e.target.value })}
+                />
+              </div>
+              <div style={{ marginBottom: "20px" }}>
+                <label style={labelStyle}>Terms of Service Content</label>
+                <textarea
+                  style={{ ...inputStyle, minHeight: "180px", lineHeight: 1.6 }}
+                  value={pageContent.termsBody || ""}
+                  onChange={(e) => setPageContent({ ...pageContent, termsBody: e.target.value })}
+                />
+              </div>
+              <button type="submit" style={primaryBtnStyle}>
+                Save Legal Pages
+              </button>
+            </form>
           </div>
         )}
       </main>

@@ -1,39 +1,37 @@
-import Link from "next/link";
+"use client";
+
+import { useEffect, useState } from "react";
+import { fetchPageContent, DEFAULT_PAGE_CONTENT, PageContent } from "@/lib/firebase";
 
 export default function TermsPage() {
+  const [content, setContent] = useState<PageContent>(DEFAULT_PAGE_CONTENT);
+
+  useEffect(() => {
+    fetchPageContent().then(setContent);
+  }, []);
+
+  const blocks = (content.termsBody || "").split(/\n\n+/);
+
   return (
     <section className="legal-wrap">
       <div className="ey">LEGAL // TERMS</div>
       <h1>
         TERMS OF <i>SERVICE.</i>
       </h1>
-      <p className="legal-meta">LAST UPDATED: 2026</p>
+      <p className="legal-meta">{content.termsLastUpdated}</p>
 
-      <h2>1. CUSTOM COMMISSIONS &amp; CAD APPROVAL</h2>
-      <p>
-        Every custom ICEDFLX piece is made to order based on your approved 3D CAD render,
-        dimensions, metal selection, and stone specification. Production begins only after you
-        confirm the final CAD design.
-      </p>
-
-      <h2>2. PRICING &amp; ESTIMATES</h2>
-      <p>
-        Quotes provided through our enquiry desk reflect current metal weights and stone grades.
-        Final pricing is confirmed prior to casting and deposit.
-      </p>
-
-      <h2>3. PRODUCTION &amp; SHIPPING</h2>
-      <p>
-        Standard custom production takes 7–14 business days following CAD approval. All orders
-        ship via insured worldwide express courier with tracking.
-      </p>
-
-      <h2>4. CONTACT</h2>
-      <p>
-        Questions about these terms? Reach out at{" "}
-        <a href="mailto:hello@icedflx.com">hello@icedflx.com</a> or via our{" "}
-        <Link href="/enquiries">Enquiries page</Link>.
-      </p>
+      {blocks.map((block, idx) => {
+        const lines = block.split("\n");
+        if (lines.length > 1 && /^\d+\./.test(lines[0])) {
+          return (
+            <div key={idx}>
+              <h2>{lines[0]}</h2>
+              <p>{lines.slice(1).join("\n")}</p>
+            </div>
+          );
+        }
+        return <p key={idx}>{block}</p>;
+      })}
     </section>
   );
 }

@@ -205,6 +205,10 @@ export interface PageContent {
   productMetalOptions: string[];
   productEnquireCta: string;
   productBackCta: string;
+  privacyLastUpdated: string;
+  privacyBody: string;
+  termsLastUpdated: string;
+  termsBody: string;
 }
 
 export const DEFAULT_PAGE_CONTENT: PageContent = {
@@ -228,6 +232,30 @@ export const DEFAULT_PAGE_CONTENT: PageContent = {
   ],
   productEnquireCta: "ENQUIRE / REQUEST CAD",
   productBackCta: "BACK TO VAULT",
+  privacyLastUpdated: "LAST UPDATED: 2026",
+  privacyBody: `1. INFORMATION WE COLLECT
+When you submit an enquiry or contact form on ICEDFLX, we collect the details you provide—such as your name, email address, WhatsApp number or Instagram handle, design preferences, budget range, and shipping destination—solely to prepare your custom jewellery quote, 3D CAD renders, and order fulfilment.
+
+2. HOW WE USE YOUR INFORMATION
+Your information is used strictly to communicate with you regarding your custom piece, wholesale inquiry, or order status. We never sell, rent, or trade your personal details to third-party marketers.
+
+3. DESIGN CONFIDENTIALITY
+All custom sketches, logos, and unreleased drop concepts shared with ICEDFLX are treated as confidential. Bilateral NDA protection is available upon request for artist and brand commissions.
+
+4. CONTACT US
+For any privacy-related questions or to request deletion of your enquiry data, contact us at hello@icedflx.com.`,
+  termsLastUpdated: "LAST UPDATED: 2026",
+  termsBody: `1. CUSTOM COMMISSIONS & CAD APPROVAL
+Every custom ICEDFLX piece is made to order based on your approved 3D CAD render, dimensions, metal selection, and stone specification. Production begins only after you confirm the final CAD design.
+
+2. PRICING & ESTIMATES
+Quotes provided through our enquiry desk reflect current metal weights and stone grades. Final pricing is confirmed prior to casting and deposit.
+
+3. PRODUCTION & SHIPPING
+Standard custom production takes 7–14 business days following CAD approval. All orders ship via insured worldwide express courier with tracking.
+
+4. CONTACT
+Questions about these terms? Reach out at hello@icedflx.com or via our Enquiries page.`,
 };
 
 export async function fetchPageContent(): Promise<PageContent> {
