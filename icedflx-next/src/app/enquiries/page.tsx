@@ -6,47 +6,64 @@ import { useRouter } from "next/navigation";
 import { IMAGES } from "@/data/assets";
 import { submitEnquiry } from "@/lib/firebase";
 
-const FAQS = [
-  {
-    q: "Do your pieces pass diamond testers?",
-    a: "Yes. Both our VVS Moissanite and Lab-Grown Diamond pieces test positive on standard thermal diamond testers. We also provide certification for lab-grown diamond orders.",
+const MATRIX_DATA = {
+  dia: {
+    img: IMAGES.mat_dia,
+    title: "Lab Diamonds",
+    desc: "Optically, chemically and physically identical to mined diamonds. Hand-sorted for VVS1 clarity and D–F color before micro-pavé setting.",
+    hard: "10 Mohs",
+    ri: "2.42 RI",
+    use: "1-of-1 Grail Pieces",
   },
-  {
-    q: "How long does a custom piece take?",
-    a: "3D CAD renders are delivered within 24–48 hours of deposit. Once you approve the render, casting, hand-setting, and mirror finishing take 7–14 business days before express dispatch.",
+  moi: {
+    img: IMAGES.mat_moi,
+    title: "VVS Moissanite",
+    desc: "Hard-wearing, razor-bright ice. Higher refractive index than diamond, delivering electric rainbow dispersion in any light and passing thermal testers.",
+    hard: "9.25 Mohs",
+    ri: "2.65 RI",
+    use: "Daily Flex & Bussdowns",
   },
-  {
-    q: "What metals do you cast in?",
-    a: "We cast solid in 925 Sterling Silver (with triple-layer mirror rhodium or 18K gold vermeil), 10K Gold, and 14K Gold in yellow, white, or rose finishes. Zero hollow shortcuts.",
+  sil: {
+    img: IMAGES.mat_sil,
+    title: "925 Sterling Silver",
+    desc: "Solid sterling foundation coated in triple-layer mirror rhodium for high-specular reflectivity and tarnish defense.",
+    hard: "Solid 925",
+    ri: "3x Rhodium",
+    use: "Heavyweight Chains & Drops",
   },
-  {
-    q: "Do you offer wholesale or brand drops?",
-    a: "Yes. We partner with streetwear labels, artists, and retailers on bulk runs and private-label collections under strict bilateral NDA.",
+  gld: {
+    img: IMAGES.mat_gld,
+    title: "10K / 14K Solid Gold",
+    desc: "Cast heavy in genuine yellow, white or rose gold. Substantial gram weight and hand-locked stone settings made for lifetime wear.",
+    hard: "10K / 14K",
+    ri: "Solid Cast",
+    use: "Heirloom & Artist Pieces",
   },
-  {
-    q: "How does worldwide shipping work?",
-    a: "Every order ships via insured express air courier with full tracking and signature delivery.",
-  },
-];
+};
+
+type MatKey = keyof typeof MATRIX_DATA;
 
 export default function EnquiriesPage() {
   const router = useRouter();
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitting, setSubmitting] = useState(false);
+  const [activeMat, setActiveMat] = useState<MatKey>("dia");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting) return;
     setSubmitting(true);
     const form = e.currentTarget;
-    const fullName = (form.elements.namedItem("e-name") as HTMLInputElement).value;
-    const contactDetails = (form.elements.namedItem("e-contact") as HTMLInputElement).value;
-    const whatsappOrInsta = (form.elements.namedItem("e-wapp") as HTMLInputElement).value;
-    const orderType = (form.elements.namedItem("e-type") as HTMLSelectElement).value;
-    const designDescription = (form.elements.namedItem("e-desc") as HTMLTextAreaElement).value;
-    const materialCombination = (form.elements.namedItem("e-mat") as HTMLSelectElement).value;
-    const budget = (form.elements.namedItem("e-budget") as HTMLSelectElement).value;
-    const shippingAndDate = (form.elements.namedItem("e-ship") as HTMLInputElement).value;
+    const fullName = (form.elements.namedItem("name") as HTMLInputElement).value;
+    const contactDetails = (form.elements.namedItem("contact") as HTMLInputElement).value;
+    const whatsappOrInsta = (form.elements.namedItem("social") as HTMLInputElement).value;
+    const orderType = (form.elements.namedItem("order_type") as RadioNodeList).value || "Retail";
+    const designDescription = (form.elements.namedItem("notes") as HTMLTextAreaElement).value;
+    const materialCombination = (form.elements.namedItem("stone") as HTMLSelectElement).value;
+    const budget = (form.elements.namedItem("budget") as HTMLSelectElement).value;
+    const requiredDate = (form.elements.namedItem("required_date") as HTMLInputElement).value;
+    const shippingAddress = (form.elements.namedItem("shipping_address") as HTMLInputElement).value;
+    const shippingAndDate = `${requiredDate} · ${shippingAddress}`;
+
     try {
       await submitEnquiry({
         fullName,
@@ -64,325 +81,473 @@ export default function EnquiriesPage() {
     router.push("/thank-you");
   };
 
+  const mat = MATRIX_DATA[activeMat];
+
   return (
     <>
-      <section id="contact-hero">
-        <div className="ch-content">
-          <div className="ey rv">CUSTOM COMMISSION // ENQUIRIES</div>
-          <h1 className="rv">
-            BUILD YOUR <i>FLEX.</i>
+      {/* 1. Hero Section (100vh) */}
+      <header id="contact-hero">
+        <div className="hero-left rv">
+          <h1>
+            Direct
+            <br />
+            to the
+            <br />
+            <span className="o">bench.</span>
           </h1>
-          <p className="rv">
-            From one-of-one iced pendants and custom grillz to full wholesale drops. Share your
-            vision below and our CAD team will bring it to life.
+          <p>
+            No middlemen, no retail markups. Connect directly with our CAD engineers and master
+            setters for 1-of-1 custom pieces, capsule drops, and private-label runs.
           </p>
-          <div className="ch-meta rv">
-            <a href="#contact-stage" className="btn btn-acc">
-              <span>START ENQUIRY</span>
+          <div className="hero-actions">
+            <a className="btn" href="#contact-stage">
+              Start a Brief
+            </a>
+            <Link className="btn btn-ghost" href="/products">
+              Explore Vault
+            </Link>
+          </div>
+        </div>
+
+        <div className="hero-right rv">
+          <div className="hero-frame">
+            <img src={IMAGES.cross} alt="Rose gold diamond cross pendant" />
+          </div>
+        </div>
+      </header>
+
+      {/* 2. Contact Stage & Form (100vh) */}
+      <section id="contact-stage">
+        <div className="contact-left rv">
+          <div>
+            <h2>
+              Let&apos;s build <span className="o">your ice.</span>
+            </h2>
+            <p className="contact-sub">
+              No public cart, no middlemen. Share your concept, dimensions, or logo—our CAD
+              engineers deliver photoreal 3D renders within 24 hours before a single gram is cast.
+            </p>
+          </div>
+
+          <div className="channels-grid">
+            <div className="channel-box">
+              <small>Atelier Email</small>
+              <strong>atelier@icedflx.com</strong>
+            </div>
+            <div className="channel-box">
+              <small>CAD Lead Time</small>
+              <strong>24–48 Hours</strong>
+            </div>
+            <div className="channel-box">
+              <small>Craftsmanship</small>
+              <strong>Hand-Set Micro-Pavé</strong>
+            </div>
+            <div className="channel-box">
+              <small>Security</small>
+              <strong>NDA &amp; Insured Courier</strong>
+            </div>
+          </div>
+
+          <div className="tags" style={{ justifyContent: "flex-start", marginBottom: 0 }}>
+            <span>NDA available</span>
+            <span>Worldwide shipping</span>
+            <span>Factory direct</span>
+          </div>
+        </div>
+
+        <div className="contact-card rv">
+          <div id="page-form-view">
+            <form id="page-enquiry-form" className="modal-form" onSubmit={handleSubmit}>
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="c-name">1. Full Name *</label>
+                  <input
+                    type="text"
+                    id="c-name"
+                    name="name"
+                    placeholder="Your full name"
+                    required
+                    autoComplete="name"
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="c-contact">2. Contact details *</label>
+                  <input
+                    type="text"
+                    id="c-contact"
+                    name="contact"
+                    placeholder="Email or phone number"
+                    required
+                    autoComplete="email"
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="c-social">3. WhatsApp No. / Instagram ID *</label>
+                <input
+                  type="text"
+                  id="c-social"
+                  name="social"
+                  placeholder="+1... or @yourhandle"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>4. You want your jewellery in</label>
+                <div className="form-chips">
+                  <label className="chip">
+                    <input type="radio" name="order_type" value="Retail" defaultChecked />
+                    <span>Retail</span>
+                  </label>
+                  <label className="chip">
+                    <input type="radio" name="order_type" value="Wholesale" />
+                    <span>Wholesale</span>
+                  </label>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="c-notes">5. Describe the design you have in mind. *</label>
+                <textarea
+                  id="c-notes"
+                  name="notes"
+                  rows={2}
+                  placeholder="Describe your piece, style, dimensions, custom logos, or inspiration..."
+                  required
+                />
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="c-stone">6. Material &amp; diamond combination *</label>
+                  <select id="c-stone" name="stone" required defaultValue="Silver + Moissanite Diamonds">
+                    <option value="Silver + Moissanite Diamonds">Silver + Moissanite Diamonds</option>
+                    <option value="Silver + Lab-Grown Diamonds">Silver + Lab-Grown Diamonds</option>
+                    <option value="Silver + Natural Diamonds">Silver + Natural Diamonds</option>
+                    <option value="Need Guidance / Suggestions">Need Guidance / Suggestions</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="c-budget">7. Estimated budget *</label>
+                  <select id="c-budget" name="budget" required defaultValue="$500–$1,000">
+                    <option value="Under $250">Under $250</option>
+                    <option value="$250–$500">$250–$500</option>
+                    <option value="$500–$1,000">$500–$1,000</option>
+                    <option value="$1,000–$2,500">$1,000–$2,500</option>
+                    <option value="$2,500–$5,000">$2,500–$5,000</option>
+                    <option value="$5,000+">$5,000+</option>
+                    <option value="Open to Suggestions">Open to Suggestions</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>8. When do you need your jewellery, and where should we ship it? *</label>
+                <div className="form-row">
+                  <input
+                    type="date"
+                    id="c-date"
+                    name="required_date"
+                    required
+                    aria-label="Required Date"
+                  />
+                  <input
+                    type="text"
+                    id="c-address"
+                    name="shipping_address"
+                    placeholder="Shipping address (City, Country)"
+                    required
+                    aria-label="Shipping Address"
+                  />
+                </div>
+              </div>
+
+              <button type="submit" className="btn btn-submit" disabled={submitting}>
+                <span>{submitting ? "Submitting..." : "Submit Enquiry"}</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Bespoke Solutions / Commission Tiers (100vh) */}
+      <section className="screen-sec" id="solutions">
+        <div>
+          <h2 className="rv">
+            Built for <span className="o">every flex.</span>
+          </h2>
+        </div>
+        <div className="sol-grid rv">
+          <div className="sol-card">
+            <div>
+              <div className="sol-top">
+                <span>TIER 01</span>
+                <span>1-OF-1</span>
+              </div>
+              <div className="sol-num">01</div>
+              <h3>Artist Pieces</h3>
+              <p>
+                One-of-one signature pendants, chains, and custom grillz engineered from your sketch
+                or logo.
+              </p>
+              <ul className="sol-list">
+                <li>24h 3D CAD render approval</li>
+                <li>Hand-set VVS diamonds or moissanite</li>
+                <li>Mutual NDA protection included</li>
+              </ul>
+            </div>
+            <a href="#contact-stage" className="btn">
+              Request 1-of-1 CAD
+            </a>
+          </div>
+
+          <div className="sol-card">
+            <div>
+              <div className="sol-top">
+                <span>TIER 02</span>
+                <span>CAPSULE</span>
+              </div>
+              <div className="sol-num">02</div>
+              <h3>Label &amp; Merch Drops</h3>
+              <p>
+                Limited-edition tour merch pendants, album medallions, and iced accessories for
+                record labels and creators.
+              </p>
+              <ul className="sol-list">
+                <li>Low MOQ starting at 10 units</li>
+                <li>Custom stamped hallmarks &amp; packaging</li>
+                <li>Fast 2–3 week production cycle</li>
+              </ul>
+            </div>
+            <a href="#contact-stage" className="btn">
+              Quote Capsule Drop
+            </a>
+          </div>
+
+          <div className="sol-card">
+            <div>
+              <div className="sol-top">
+                <span>TIER 03</span>
+                <span>WHOLESALE</span>
+              </div>
+              <div className="sol-num">03</div>
+              <h3>Private Label</h3>
+              <p>
+                Full-scale factory-direct manufacturing for jewellery brands and high-volume
+                retailers.
+              </p>
+              <ul className="sol-list">
+                <li>Tiered factory-direct pricing</li>
+                <li>925 silver, 10K &amp; 14K solid gold</li>
+                <li>Insured global DHL / FedEx air freight</li>
+              </ul>
+            </div>
+            <a href="#contact-stage" className="btn">
+              Start Wholesale Brief
             </a>
           </div>
         </div>
-        <div className="ch-visual rv">
-          <img src={IMAGES.h1} alt="ICEDFLX Custom Commission" />
-        </div>
       </section>
 
-      <section id="contact-stage">
-        <div className="c-grid">
-          <div className="c-info rv">
-            <div className="ey">COMMISSION BRIEF</div>
-            <h2>
-              TELL US YOUR <i>VISION.</i>
-            </h2>
-            <p className="sub" style={{ marginTop: "1.2rem" }}>
-              Every piece is customised to your exact dimensions, metal choice, and stone setting.
-              Fill out the brief and we will get back within 24 hours with CAD options and pricing.
-            </p>
-            <div className="c-channels">
-              <div className="c-ch">
-                <span>DIRECT EMAIL</span>
-                <a href="mailto:hello@icedflx.com">hello@icedflx.com</a>
+      {/* 4. Interactive Armor Spec Matrix (100vh) */}
+      <section className="screen-sec" id="specs-matrix">
+        <div>
+          <h2 className="rv">
+            Choose your <span className="o">armor.</span>
+          </h2>
+        </div>
+        <div className="matrix-grid rv">
+          <div className="matrix-tabs" id="matrix-tabs">
+            <button
+              type="button"
+              className={`m-tab${activeMat === "dia" ? " active" : ""}`}
+              onClick={() => setActiveMat("dia")}
+            >
+              <div>
+                <b>Lab Diamonds</b>
+                <small>Type IIa · Pure crystalline carbon</small>
               </div>
-              <div className="c-ch">
-                <span>WHATSAPP / CONCIERGE</span>
-                <a href="https://wa.me/15550199" target="_blank" rel="noopener noreferrer">
-                  +1 (555) 019-9284
-                </a>
-              </div>
-              <div className="c-ch">
-                <span>INSTAGRAM</span>
-                <a href="https://instagram.com/icedflx" target="_blank" rel="noopener noreferrer">
-                  @icedflx
-                </a>
-              </div>
-              <div className="c-ch">
-                <span>TURNAROUND</span>
-                <p>24–48h 3D CAD · 7–14 Days Production · Insured Global Express</p>
-              </div>
-            </div>
-          </div>
-
-          <form className="c-form rv" onSubmit={handleSubmit}>
-            <div className="fg">
-              <label htmlFor="e-name">1. FULL NAME *</label>
-              <input id="e-name" type="text" placeholder="Your full name" required />
-            </div>
-
-            <div className="fg">
-              <label htmlFor="e-contact">2. CONTACT DETAILS (EMAIL / PHONE) *</label>
-              <input id="e-contact" type="text" placeholder="Email or phone number" required />
-            </div>
-
-            <div className="fg">
-              <label htmlFor="e-wapp">3. WHATSAPP NO. / INSTAGRAM ID *</label>
-              <input id="e-wapp" type="text" placeholder="+1 555-0199 or @yourhandle" required />
-            </div>
-
-            <div className="fg">
-              <label htmlFor="e-type">4. YOU WANT YOUR JEWELLERY IN *</label>
-              <select id="e-type" required defaultValue="">
-                <option value="" disabled>
-                  Select Retail or Wholesale
-                </option>
-                <option value="Retail">Retail</option>
-                <option value="Wholesale">Wholesale</option>
-              </select>
-            </div>
-
-            <div className="fg">
-              <label htmlFor="e-desc">5. DESCRIBE THE DESIGN YOU HAVE IN MIND *</label>
-              <textarea
-                id="e-desc"
-                placeholder="Share your idea, dimensions, chain length, pendant style, or reference..."
-                required
-              />
-            </div>
-
-            <div className="fg">
-              <label htmlFor="e-mat">6. WHAT MATERIAL AND DIAMOND COMBINATION WOULD YOU PREFER? *</label>
-              <select id="e-mat" required defaultValue="">
-                <option value="" disabled>
-                  Select material &amp; stone combination
-                </option>
-                <option value="Silver + Moissanite Diamonds">Silver + Moissanite Diamonds</option>
-                <option value="Silver + Lab-Grown Diamonds">Silver + Lab-Grown Diamonds</option>
-                <option value="Silver + Natural Diamonds">Silver + Natural Diamonds</option>
-                <option value="Need Guidance / Suggestions">Need Guidance / Suggestions</option>
-              </select>
-            </div>
-
-            <div className="fg">
-              <label htmlFor="e-budget">7. WHAT’S YOUR ESTIMATED BUDGET? *</label>
-              <select id="e-budget" required defaultValue="">
-                <option value="" disabled>
-                  Select estimated budget
-                </option>
-                <option value="Under $250">Under $250</option>
-                <option value="$250–$500">$250–$500</option>
-                <option value="$500–$1,000">$500–$1,000</option>
-                <option value="$1,000–$2,500">$1,000–$2,500</option>
-                <option value="$2,500–$5,000">$2,500–$5,000</option>
-                <option value="$5,000+">$5,000+</option>
-                <option value="Open to Suggestions">Open to Suggestions</option>
-              </select>
-            </div>
-
-            <div className="fg">
-              <label htmlFor="e-ship">
-                8. WHEN DO YOU NEED YOUR JEWELLERY, AND WHERE SHOULD WE SHIP IT? *
-              </label>
-              <input
-                id="e-ship"
-                type="text"
-                placeholder="Required date and shipping city / address"
-                required
-              />
-            </div>
-
-            <button type="submit" className="btn btn-acc" style={{ width: "100%" }} disabled={submitting}>
-              <span>{submitting ? "SUBMITTING..." : "SUBMIT ENQUIRY"}</span>
+              <span className="m-tab-tag">VVS1 D-F</span>
             </button>
-          </form>
-        </div>
-      </section>
-
-      <section id="solutions">
-        <div className="ey rv">CUSTOM SOLUTIONS</div>
-        <h2 className="rv">
-          BUILT FOR <i>EVERY FLEX.</i>
-        </h2>
-        <div className="sol-grid">
-          <div className="sol-card rv">
-            <div className="sol-n">01</div>
-            <h3>ONE-OF-ONE COMMISSIONS</h3>
-            <p>
-              Bespoke pendants, iced-out logos, and custom grillz engineered from your sketches or
-              references with photoreal 3D CAD approval before casting.
-            </p>
-          </div>
-          <div className="sol-card rv">
-            <div className="sol-n">02</div>
-            <h3>ARTIST &amp; LABEL DROPS</h3>
-            <p>
-              Small-batch or tour-ready jewellery runs with private-label packaging, bilateral NDA
-              protection, and strict quality control.
-            </p>
-          </div>
-          <div className="sol-card rv">
-            <div className="sol-n">03</div>
-            <h3>WHOLESALE PARTNERS</h3>
-            <p>
-              Consistent gram weights, calibrated VVS moissanite and lab diamonds, and reliable
-              turnaround for boutiques and online retailers.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="specs-matrix">
-        <div className="ey rv">MATERIAL ARCHITECTURE</div>
-        <h2 className="rv">
-          SPECIFICATIONS <i>AT A GLANCE.</i>
-        </h2>
-        <div className="mx-wrap rv">
-          <table className="mx">
-            <thead>
-              <tr>
-                <th>SPECIFICATION</th>
-                <th>925 SILVER + MOISSANITE</th>
-                <th>10K / 14K GOLD + MOISSANITE</th>
-                <th>14K GOLD + LAB DIAMOND</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>BASE METAL</td>
-                <td>Solid 925 Sterling Silver</td>
-                <td>Solid 10K or 14K Gold</td>
-                <td>Solid 14K Gold</td>
-              </tr>
-              <tr>
-                <td>STONE GRADE</td>
-                <td>VVS1 D-Color Moissanite</td>
-                <td>VVS1 D-Color Moissanite</td>
-                <td>VVS1–VS1 Lab-Grown Diamond</td>
-              </tr>
-              <tr>
-                <td>DIAMOND TESTER</td>
-                <td>Passes Thermal Tester</td>
-                <td>Passes Thermal Tester</td>
-                <td>Passes Thermal &amp; UV</td>
-              </tr>
-              <tr>
-                <td>FINISH</td>
-                <td>Triple-Layer Mirror Rhodium</td>
-                <td>High-Specular Hand Polish</td>
-                <td>High-Specular Hand Polish</td>
-              </tr>
-              <tr>
-                <td>CUSTOM CAD LEAD</td>
-                <td>24–48 Hours</td>
-                <td>24–48 Hours</td>
-                <td>24–48 Hours</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="r">
-        <div className="ey rv">CLIENTELE // VERIFIED</div>
-        <h2 className="rv">
-          WORN BY THE <i>BOLD.</i>
-        </h2>
-        <div className="revs">
-          <div className="rev rv">
-            <div className="stars">★★★★★</div>
-            <p>
-              &ldquo;The CAD render matched the final pendant down to the millimeter. Heavyweight
-              feel and the VVS stones hit insane in club lighting.&rdquo;
-            </p>
-            <div className="who">
-              <div className="av">MV</div>
+            <button
+              type="button"
+              className={`m-tab${activeMat === "moi" ? " active" : ""}`}
+              onClick={() => setActiveMat("moi")}
+            >
               <div>
-                <b>MARCUS V.</b>
-                <span>Custom Cross Pendant · Los Angeles</span>
+                <b>VVS Moissanite</b>
+                <small>2.65 RI · Electric rainbow dispersion</small>
               </div>
-            </div>
-          </div>
-          <div className="rev rv">
-            <div className="stars">★★★★★</div>
-            <p>
-              &ldquo;Ordered a full 8-on-8 grillz set and a skeleton watch. Fit was spot-on on the
-              first impression and shipping was fast.&rdquo;
-            </p>
-            <div className="who">
-              <div className="av">DK</div>
+              <span className="m-tab-tag">PASSES TESTER</span>
+            </button>
+            <button
+              type="button"
+              className={`m-tab${activeMat === "sil" ? " active" : ""}`}
+              onClick={() => setActiveMat("sil")}
+            >
               <div>
-                <b>DEVON K.</b>
-                <span>Full Set Grillz · Atlanta</span>
+                <b>925 Sterling Silver</b>
+                <small>Solid core · Triple mirror rhodium</small>
               </div>
-            </div>
-          </div>
-          <div className="rev rv">
-            <div className="stars">★★★★★</div>
-            <p>
-              &ldquo;We ran a 30-piece capsule with ICEDFLX. Zero hollow links, consistent stone
-              setting, and our customers sold it out in 48 hours.&rdquo;
-            </p>
-            <div className="who">
-              <div className="av">TR</div>
+              <span className="m-tab-tag">MIRROR SHINE</span>
+            </button>
+            <button
+              type="button"
+              className={`m-tab${activeMat === "gld" ? " active" : ""}`}
+              onClick={() => setActiveMat("gld")}
+            >
               <div>
-                <b>TYLER R.</b>
-                <span>Streetwear Label · London</span>
+                <b>10K / 14K Solid Gold</b>
+                <small>Yellow, white &amp; rose · Heavyweight cast</small>
               </div>
-            </div>
+              <span className="m-tab-tag">SOLID BULLION</span>
+            </button>
           </div>
-        </div>
-      </section>
 
-      <section id="q">
-        <div className="ey rv">QUESTIONS // ANSWERED</div>
-        <h2 className="rv">
-          FREQUENTLY <i>ASKED.</i>
-        </h2>
-        <div className="faq-list">
-          {FAQS.map((item, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div key={item.q} className={`faq-item${isOpen ? " open" : ""}`}>
-                <button
-                  type="button"
-                  className="faq-q"
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                >
-                  <span>{item.q}</span>
-                  <span className="faq-ic">{isOpen ? "−" : "+"}</span>
-                </button>
-                <div
-                  className="faq-a"
-                  style={{ maxHeight: isOpen ? "240px" : "0px" }}
-                >
-                  <p>{item.a}</p>
+          <div className="matrix-stage" id="matrix-stage">
+            <img id="matrix-img" src={mat.img} alt={mat.title} />
+            <div className="matrix-stage-info">
+              <h3 id="matrix-title">{mat.title}</h3>
+              <p id="matrix-desc">{mat.desc}</p>
+              <div className="matrix-metrics">
+                <div>
+                  <span>Hardness</span>
+                  <strong id="m-hard">{mat.hard}</strong>
+                </div>
+                <div>
+                  <span>Refractive Index</span>
+                  <strong id="m-ri">{mat.ri}</strong>
+                </div>
+                <div>
+                  <span>Best For</span>
+                  <strong id="m-use">{mat.use}</strong>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="end">
+      {/* 5. Reviews Section */}
+      <section className="sec" id="r">
         <h2 className="rv">
-          EXPLORE THE <i>VAULT.</i>
+          Straight <span className="o">from the plug.</span>
         </h2>
-        <div className="end-acts rv">
-          <Link href="/products" className="btn btn-acc">
-            <span>VIEW PRODUCTS</span>
-          </Link>
-          <Link href="/gallery" className="btn">
-            <span>OPEN LOOKBOX</span>
-          </Link>
+        <div className="rvw rv">
+          <div className="qd">
+            <s>★★★★★</s>
+            <p>Clean CAD, and the piece hit harder in person than in the render.</p>
+            <span>Placeholder · Artist, NYC</span>
+          </div>
+          <div className="qd">
+            <s>★★★★★</s>
+            <p>Every stone sat perfectly and it arrived early.</p>
+            <span>Placeholder · Label owner, LA</span>
+          </div>
+          <div className="qd">
+            <s>★★★★★</s>
+            <p>Our merch drop sold out in a weekend.</p>
+            <span>Placeholder · Brand, London</span>
+          </div>
         </div>
+      </section>
+
+      {/* 6. FAQ Section */}
+      <section className="sec" id="q" style={{ borderTop: "1px solid var(--line)" }}>
+        <div className="faq">
+          <div className="faq-left rv">
+            <h2>
+              Ask <span className="o">away.</span>
+            </h2>
+          </div>
+
+          <div className="faq-list rv">
+            <details className="faq-row" open>
+              <summary>
+                <span className="faq-num">01</span>
+                <span className="faq-q">Can you make a piece from my sketch?</span>
+                <i className="faq-cross" />
+              </summary>
+              <div className="faq-ans">
+                <p>
+                  Yes. Send a sketch, logo or photo with your size and stone style, and we return
+                  CAD for approval.
+                </p>
+              </div>
+            </details>
+
+            <details className="faq-row">
+              <summary>
+                <span className="faq-num">02</span>
+                <span className="faq-q">How long does a custom piece take?</span>
+                <i className="faq-cross" />
+              </summary>
+              <div className="faq-ans">
+                <p>
+                  It depends on complexity and revisions. We confirm a timeline after reviewing your
+                  brief.
+                </p>
+              </div>
+            </details>
+
+            <details className="faq-row">
+              <summary>
+                <span className="faq-num">03</span>
+                <span className="faq-q">Do you ship worldwide?</span>
+                <i className="faq-cross" />
+              </summary>
+              <div className="faq-ans">
+                <p>Yes. Every piece is crafted to order and shipped to clients around the world.</p>
+              </div>
+            </details>
+
+            <details className="faq-row">
+              <summary>
+                <span className="faq-num">04</span>
+                <span className="faq-q">Is my design kept private?</span>
+                <i className="faq-cross" />
+              </summary>
+              <div className="faq-ans">
+                <p>Unreleased designs can be covered by an NDA before we start.</p>
+              </div>
+            </details>
+
+            <details className="faq-row">
+              <summary>
+                <span className="faq-num">05</span>
+                <span className="faq-q">Do you do bulk or private label?</span>
+                <i className="faq-cross" />
+              </summary>
+              <div className="faq-ans">
+                <p>Yes. Share your volume and timeline and we’ll quote it.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Bespoke CTA (100vh) */}
+      <section id="end">
+        <img src={IMAGES.h3} alt="" />
+        <svg id="chain" viewBox="0 0 520 150" aria-hidden="true" suppressHydrationWarning />
+        <h2>
+          Your idea.
+          <br />
+          <span className="o">Iced.</span>
+        </h2>
+        <p>Private enquiries, no checkout. Tell us the piece, the stones and the deadline.</p>
+        <div className="tags">
+          <span>NDA available</span>
+          <span>Worldwide shipping</span>
+          <span>Factory direct</span>
+          <span>Bulk &amp; private label</span>
+        </div>
+        <a href="#contact-stage" className="btn">
+          Start a piece
+        </a>
       </section>
     </>
   );

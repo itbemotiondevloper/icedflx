@@ -1,0 +1,15 @@
+{
+  "/api/upload/route": "/api/upload",
+  "/_not-found/page": "/_not-found",
+  "/contact/page": "/contact",
+  "/gallery/page": "/gallery",
+  "/about/page": "/about",
+  "/admin/page": "/admin",
+  "/enquiries/page": "/enquiries",
+  "/product/page": "/product",
+  "/privacy/page": "/privacy",
+  "/terms/page": "/terms",
+  "/page": "/",
+  "/thank-you/page": "/thank-you",
+  "/products/page": "/products"
+}

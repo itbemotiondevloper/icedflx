@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { IMAGES } from "@/data/assets";
 import { submitContact } from "@/lib/firebase";
@@ -14,10 +15,17 @@ export default function ContactPage() {
     if (submitting) return;
     setSubmitting(true);
     const form = e.currentTarget;
-    const name = (form.elements.namedItem("c-name") as HTMLInputElement).value;
-    const email = (form.elements.namedItem("c-email") as HTMLInputElement).value;
-    const whatsappOrInsta = (form.elements.namedItem("c-wapp") as HTMLInputElement).value;
-    const message = (form.elements.namedItem("c-msg") as HTMLTextAreaElement).value;
+    const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+    const email = (form.elements.namedItem("contact") as HTMLInputElement).value;
+    const whatsappOrInsta = (form.elements.namedItem("social") as HTMLInputElement).value;
+    const pieceType = (form.elements.namedItem("piece_type") as RadioNodeList).value || "";
+    const stone = (form.elements.namedItem("stone") as HTMLSelectElement).value;
+    const budget = (form.elements.namedItem("budget") as HTMLInputElement).value;
+    const notes = (form.elements.namedItem("notes") as HTMLTextAreaElement).value;
+    const nda = (form.elements.namedItem("nda") as HTMLInputElement).checked;
+
+    const message = `[${pieceType} | ${stone}${budget ? ` | ${budget}` : ""}${nda ? " | NDA" : ""}] ${notes}`;
+
     try {
       await submitContact({ name, email, whatsappOrInsta, message });
     } catch (err) {
@@ -28,89 +36,188 @@ export default function ContactPage() {
 
   return (
     <>
-      <section id="contact-hero">
-        <div className="ch-content">
-          <div className="ey rv">DIRECT LINE // ATELIER</div>
-          <h1 className="rv">
-            START THE <i>CONVERSATION.</i>
+      <header id="contact-hero">
+        <div className="hero-left rv">
+          <h1>
+            Direct
+            <br />
+            to the
+            <br />
+            <span className="o">bench.</span>
           </h1>
-          <p className="rv">
-            Have a custom concept, wholesale inquiry, or sizing question? Reach out directly and
-            our team will guide you from sketch to sparkle.
+          <p>
+            No middlemen, no retail markups. Connect directly with our CAD engineers and master
+            setters for 1-of-1 custom pieces, capsule drops, and private-label runs.
           </p>
-          <div className="ch-meta rv">
-            <a href="#contact-stage" className="btn btn-acc">
-              <span>SEND MESSAGE</span>
+          <div className="hero-actions">
+            <a className="btn" href="#contact-stage">
+              Start a Brief
             </a>
+            <Link className="btn btn-ghost" href="/products">
+              Explore Vault
+            </Link>
           </div>
         </div>
-        <div className="ch-visual rv">
-          <img src={IMAGES.h1} alt="ICEDFLX Custom Jewellery" />
-        </div>
-      </section>
 
-      <section id="contact-stage">
-        <div className="c-grid">
-          <div className="c-info rv">
-            <div className="ey">ATELIER DESK</div>
+        <div className="hero-right rv">
+          <div className="hero-frame">
+            <img src={IMAGES.cross} alt="Rose gold diamond cross pendant" />
+          </div>
+        </div>
+      </header>
+
+      <main id="contact-stage">
+        <div className="contact-left rv">
+          <div>
             <h2>
-              DROP US A <i>LINE.</i>
+              Let&apos;s build <span className="o">your ice.</span>
             </h2>
-            <p className="sub" style={{ marginTop: "1.2rem" }}>
-              Whether it’s a one-of-one pendant, custom grillz, or a full retail drop, we respond
-              within 24 hours.
+            <p className="contact-sub">
+              No public cart, no middlemen. Share your concept, dimensions, or logo—our CAD
+              engineers deliver photoreal 3D renders within 24 hours before a single gram is cast.
             </p>
-            <div className="c-channels">
-              <div className="c-ch">
-                <span>DIRECT EMAIL</span>
-                <a href="mailto:hello@icedflx.com">hello@icedflx.com</a>
-              </div>
-              <div className="c-ch">
-                <span>WHATSAPP / CONCIERGE</span>
-                <a href="https://wa.me/15550199" target="_blank" rel="noopener noreferrer">
-                  +1 (555) 019-9284
-                </a>
-              </div>
-              <div className="c-ch">
-                <span>INSTAGRAM</span>
-                <a href="https://instagram.com/icedflx" target="_blank" rel="noopener noreferrer">
-                  @icedflx
-                </a>
-              </div>
-              <div className="c-ch">
-                <span>DISPATCH</span>
-                <p>Insured Worldwide Express · 7–14 Days Custom Turnaround</p>
-              </div>
+          </div>
+
+          <div className="channels-grid">
+            <div className="channel-box">
+              <small>Atelier Email</small>
+              <strong>atelier@icedflx.com</strong>
+            </div>
+            <div className="channel-box">
+              <small>CAD Lead Time</small>
+              <strong>24–48 Hours</strong>
+            </div>
+            <div className="channel-box">
+              <small>Craftsmanship</small>
+              <strong>Hand-Set Micro-Pavé</strong>
+            </div>
+            <div className="channel-box">
+              <small>Security</small>
+              <strong>NDA &amp; Insured Courier</strong>
             </div>
           </div>
 
-          <form className="c-form rv" onSubmit={handleSubmit}>
-            <div className="fg">
-              <label htmlFor="c-name">YOUR NAME *</label>
-              <input id="c-name" type="text" placeholder="e.g. Marcus Vance" required />
-            </div>
-            <div className="fg">
-              <label htmlFor="c-email">EMAIL ADDRESS *</label>
-              <input id="c-email" type="email" placeholder="you@domain.com" required />
-            </div>
-            <div className="fg">
-              <label htmlFor="c-wapp">WHATSAPP NO. / INSTAGRAM ID *</label>
-              <input id="c-wapp" type="text" placeholder="+1 555-0199 or @yourhandle" required />
-            </div>
-            <div className="fg">
-              <label htmlFor="c-msg">MESSAGE *</label>
-              <textarea
-                id="c-msg"
-                placeholder="Tell us about the piece, sizing, or inquiry..."
-                required
-              />
-            </div>
-            <button type="submit" className="btn btn-acc" style={{ width: "100%" }} disabled={submitting}>
-              <span>{submitting ? "SENDING..." : "SEND MESSAGE"}</span>
-            </button>
-          </form>
+          <div className="tags" style={{ justifyContent: "flex-start", marginBottom: 0 }}>
+            <span>NDA available</span>
+            <span>Worldwide shipping</span>
+            <span>Factory direct</span>
+          </div>
         </div>
-      </section>
+
+        <div className="contact-card rv">
+          <div id="page-form-view">
+            <form id="page-enquiry-form" className="modal-form" onSubmit={handleSubmit}>
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="c-name">Your Name *</label>
+                  <input
+                    type="text"
+                    id="c-name"
+                    name="name"
+                    placeholder="e.g. Travis S."
+                    required
+                    autoComplete="name"
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="c-contact">Email / Phone *</label>
+                  <input
+                    type="text"
+                    id="c-contact"
+                    name="contact"
+                    placeholder="contact@domain.com or +1..."
+                    required
+                    autoComplete="email"
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="c-social">WhatsApp No. / Instagram ID *</label>
+                <input
+                  type="text"
+                  id="c-social"
+                  name="social"
+                  placeholder="+1... or @yourhandle"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Piece Type</label>
+                <div className="form-chips">
+                  <label className="chip">
+                    <input type="radio" name="piece_type" value="Pendant / Cross" defaultChecked />
+                    <span>Pendant</span>
+                  </label>
+                  <label className="chip">
+                    <input type="radio" name="piece_type" value="Cuban / Chain" />
+                    <span>Cuban Chain</span>
+                  </label>
+                  <label className="chip">
+                    <input type="radio" name="piece_type" value="Baguette Watch" />
+                    <span>Watch</span>
+                  </label>
+                  <label className="chip">
+                    <input type="radio" name="piece_type" value="Iced Ring" />
+                    <span>Ring</span>
+                  </label>
+                  <label className="chip">
+                    <input type="radio" name="piece_type" value="Full Grillz" />
+                    <span>Grillz</span>
+                  </label>
+                  <label className="chip">
+                    <input type="radio" name="piece_type" value="Custom Bespoke" />
+                    <span>Other</span>
+                  </label>
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="c-stone">Metal &amp; Stone</label>
+                  <select id="c-stone" name="stone" defaultValue="Lab Diamond / 14K Gold">
+                    <option value="VVS Moissanite / 925 Silver">VVS Moissanite · 925 Silver</option>
+                    <option value="VVS Moissanite / 10K Gold">VVS Moissanite · 10K Gold</option>
+                    <option value="VVS Moissanite / 14K Gold">VVS Moissanite · 14K Gold</option>
+                    <option value="Lab Diamond / 14K Gold">Lab Diamond (VVS/D-F) · 14K Gold</option>
+                    <option value="Lab Diamond / 925 Silver">Lab Diamond · 925 Silver</option>
+                    <option value="Custom Mixed / Unsure">Custom Mixed / Recommend to me</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label htmlFor="c-budget">Budget / Deadline</label>
+                  <input
+                    type="text"
+                    id="c-budget"
+                    name="budget"
+                    placeholder="e.g. $2.5K / 3 weeks"
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="c-notes">Design Notes &amp; Specs</label>
+                <textarea
+                  id="c-notes"
+                  name="notes"
+                  rows={2}
+                  placeholder="Dimensions, logos, stone layout, or reference notes..."
+                />
+              </div>
+
+              <label className="form-check">
+                <input type="checkbox" name="nda" defaultChecked />
+                <span>Keep this commission confidential under NDA</span>
+              </label>
+
+              <button type="submit" className="btn btn-submit" disabled={submitting}>
+                <span>{submitting ? "Submitting..." : "Submit Brief & Request CAD"}</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
     </>
   );
 }

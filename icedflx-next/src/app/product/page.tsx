@@ -128,7 +128,7 @@ function ProductDetailContent() {
         <div className="rel-grid">
           {related.map(p => (
             <Link key={p.id} className="card" href={`/product?id=${p.id}`}>
-              <img src={IMAGES[p.img]} alt={p.name} />
+              <img src={IMAGES[p.img] || p.img} alt={p.name} />
               <div className="card-info">
                 <h4>{p.name}</h4>
                 <p>{p.tagline}</p>

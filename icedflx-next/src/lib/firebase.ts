@@ -34,7 +34,7 @@ let app: FirebaseApp | null = null;
 let db: Firestore | null = null;
 let auth: Auth | null = null;
 
-if (isFirebaseConfigured) {
+if (typeof window !== "undefined" && isFirebaseConfigured) {
   app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   db = getFirestore(app);
   auth = getAuth(app);
